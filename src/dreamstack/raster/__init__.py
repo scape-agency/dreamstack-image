@@ -30,16 +30,22 @@ Features
 
 Example Usage
 -------------
->>> from dreamstack.raster import Image, Document
->>> from dreamstack.raster.io import load_image, save_image
+>>> from dreamstack.raster import Image, adjust_brightness
+>>> from dreamstack.raster.adjustments import contrast
 >>> from dreamstack.raster.filters import gaussian_blur
->>> from dreamstack.raster.adjustments import adjust_brightness
 >>>
->>> # Load and process an image
->>> img = load_image("photo.jpg")
->>> img = gaussian_blur(img, sigma=2.0)
->>> img = adjust_brightness(img, factor=1.2)
->>> save_image(img, "output.png")
+>>> img = Image.create(64, 48, fill_color=(200, 120, 40, 255))
+>>> img = gaussian_blur(img, radius=2.0)
+>>> img = adjust_brightness(img, amount=20)  # adjustments.brightness, -100..100
+>>> img = contrast(img, amount=10)
+>>> (img.width, img.height, img.channels)
+(64, 48, 4)
+
+Files go through ``load_image`` / ``save_image`` (or ``Image.open`` /
+``img.save``) from ``dreamstack.raster.io``::
+
+    img = load_image("photo.jpg")
+    save_image(img, "output.png")
 
 """
 
