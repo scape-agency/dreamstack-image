@@ -278,7 +278,7 @@ def render_text(
         )
 
     # Create alpha from grayscale
-    gray = cv2.cvtColor(temp, cv2.COLOR_BGR2GRAY)  # pylint: disable=no-member
+    gray = cv2.cvtColor(temp, cv2.COLOR_RGB2GRAY)  # pylint: disable=no-member
 
     # Set colors and alpha
     canvas[:, :, 0] = font_color[0]  # R

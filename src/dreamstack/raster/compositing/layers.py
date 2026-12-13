@@ -29,6 +29,8 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from dreamstack.raster._cv_files import read_image, write_image
+
 # =============================================================================
 # Type Checking Imports
 # =============================================================================
@@ -93,7 +95,7 @@ def stack_layers(
     elif base.shape[2] == 3:
         base = np.asarray(
             cv2.cvtColor(
-                base, cv2.COLOR_BGR2BGRA
+                base, cv2.COLOR_RGB2RGBA
             ),  # pylint: disable=no-member
             dtype=np.uint8,
         )
@@ -116,7 +118,7 @@ def stack_layers(
         elif overlay.shape[2] == 3:
             overlay = np.asarray(
                 cv2.cvtColor(
-                    overlay, cv2.COLOR_BGR2BGRA
+                    overlay, cv2.COLOR_RGB2RGBA
                 ),  # pylint: disable=no-member
                 dtype=np.uint8,
             )
@@ -219,7 +221,6 @@ def generate_layer_stack_from_dirs(
         ... )
         >>> print(f"Generated {count} combinations")
     """
-    import cv2  # pylint: disable=import-outside-toplevel
 
     base_dir = Path(base_dir)
     output_dir = Path(output_dir)
@@ -234,9 +235,7 @@ def generate_layer_stack_from_dirs(
         for j in range(variants_per_layer):
             img_path = layer_dir / f"{j}.{image_format}"
             if img_path.exists():
-                img = cv2.imread(
-                    str(img_path), cv2.IMREAD_UNCHANGED
-                )  # pylint: disable=no-member
+                img = read_image(img_path)
                 if img is not None:
                     variants.append(np.asarray(img, dtype=np.uint8))
 
@@ -251,7 +250,7 @@ def generate_layer_stack_from_dirs(
     for idx, combo in enumerate(itertools.product(*layers)):
         result = stack_layers(list(combo))
         output_path = output_dir / f"combined_{idx}.{image_format}"
-        cv2.imwrite(str(output_path), result)  # pylint: disable=no-member
+        write_image(output_path, result)
         count += 1
 
     return count
@@ -294,7 +293,7 @@ def composite_with_mask(
     if mask.ndim == 3:
         mask = np.asarray(
             cv2.cvtColor(
-                mask, cv2.COLOR_BGR2GRAY
+                mask, cv2.COLOR_RGB2GRAY
             ),  # pylint: disable=no-member
             dtype=np.uint8,
         )
@@ -306,14 +305,14 @@ def composite_with_mask(
     if foreground.ndim == 2:
         foreground = np.asarray(
             cv2.cvtColor(
-                foreground, cv2.COLOR_GRAY2BGR
+                foreground, cv2.COLOR_GRAY2RGB
             ),  # pylint: disable=no-member
             dtype=np.uint8,
         )
     if background.ndim == 2:
         background = np.asarray(
             cv2.cvtColor(
-                background, cv2.COLOR_GRAY2BGR
+                background, cv2.COLOR_GRAY2RGB
             ),  # pylint: disable=no-member
             dtype=np.uint8,
         )
@@ -357,7 +356,7 @@ def apply_alpha_from_mask(
     if image.ndim == 2:
         image = np.asarray(
             cv2.cvtColor(
-                image, cv2.COLOR_GRAY2BGR
+                image, cv2.COLOR_GRAY2RGB
             ),  # pylint: disable=no-member
             dtype=np.uint8,
         )
@@ -368,7 +367,7 @@ def apply_alpha_from_mask(
     if mask.ndim == 3:
         mask = np.asarray(
             cv2.cvtColor(
-                mask, cv2.COLOR_BGR2GRAY
+                mask, cv2.COLOR_RGB2GRAY
             ),  # pylint: disable=no-member
             dtype=np.uint8,
         )

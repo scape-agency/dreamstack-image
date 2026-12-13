@@ -49,7 +49,7 @@ def compress_image(
     Simple compression without file size targeting.
 
     Args:
-        image: Input image (BGR, 3 channels).
+        image: Input image (RGB, RGBA or grayscale).
         quality: Compression quality (1-100).
         output_format: Output format.
 
@@ -61,21 +61,10 @@ def compress_image(
         >>> with open("output.jpg", "wb") as f:
         ...     f.write(data)
     """
-    import cv2  # pylint: disable=import-outside-toplevel
-
     # pylint: disable=import-outside-toplevel
     from PIL import Image  # pylint: disable=import-outside-toplevel
 
-    # Convert BGR to RGB
-    if image.ndim == 3 and image.shape[2] == 3:
-        rgb = cv2.cvtColor(
-            image,
-            cv2.COLOR_BGR2RGB,
-        )
-    else:
-        rgb = image
-
-    pil_image = Image.fromarray(rgb)
+    pil_image = Image.fromarray(image)
     buffer = BytesIO()
 
     if output_format == "jpeg":

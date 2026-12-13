@@ -36,7 +36,7 @@ def histogram_rgb(
     Parameters
     ----------
     image : NDArray[np.uint8]
-        Input BGR image.
+        Input RGB image.
     bins : int, optional
         Number of bins. Default is 256.
     mask : NDArray[np.uint8], optional

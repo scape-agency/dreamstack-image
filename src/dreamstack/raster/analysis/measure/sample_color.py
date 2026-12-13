@@ -35,7 +35,7 @@ def sample_color(
     Parameters
     ----------
     image : NDArray[np.uint8]
-        Input image (BGR).
+        Input image (RGB(A) or grayscale).
     x : int
         X coordinate.
     y : int
@@ -44,7 +44,7 @@ def sample_color(
     Returns
     -------
     tuple
-        BGR color values.
+        RGB color values.
     """
     if x < 0 or x >= image.shape[1] or y < 0 or y >= image.shape[0]:
         raise ValueError(f"Coordinates ({x}, {y}) out of bounds")

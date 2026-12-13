@@ -67,7 +67,7 @@ def wind(
                 if data.max() > 1
                 else (data[:, :, :3] * 255).astype(np.uint8)
             ),
-            cv2.COLOR_BGR2GRAY,
+            cv2.COLOR_RGB2GRAY,
         )
     else:
         gray = data[:, :, 0] if data.ndim == 3 else data

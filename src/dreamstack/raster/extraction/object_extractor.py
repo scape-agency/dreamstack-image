@@ -29,6 +29,7 @@ import cv2
 import numpy as np
 from numpy.typing import NDArray
 
+from dreamstack.raster._cv_files import write_image
 from dreamstack.raster.analysis.analysis.analyzer import ColorAnalyzer
 from dreamstack.raster.analysis.contour.detector import ContourDetector
 from dreamstack.raster.analysis.contour.info import ContourInfo
@@ -70,7 +71,7 @@ class ObjectExtractor:
     >>> # Extract from file
     >>> objects = extractor.extract_from_file("scan.jpg")
     >>> for obj in objects:
-    ...     cv2.imwrite(f"object_{obj.index}.png", obj.image)
+    ...     Image.from_numpy(obj.image).save(f"object_{obj.index}.png")
     >>>
     >>> # Extract with alpha channel
     >>> config = ExtractionConfig(with_alpha=True, feather_edges=2)
@@ -103,7 +104,7 @@ class ObjectExtractor:
         Parameters
         ----------
         image : NDArray[np.uint8]
-            Input image in BGR format.
+            Input image in RGB format.
 
         Returns
         -------
@@ -129,7 +130,7 @@ class ObjectExtractor:
         Parameters
         ----------
         image : NDArray[np.uint8]
-            Input image in BGR format.
+            Input image in RGB format.
 
         Yields
         ------
@@ -293,7 +294,7 @@ class ObjectExtractor:
         Parameters
         ----------
         image : NDArray[np.uint8]
-            Input image in BGR format.
+            Input image in RGB format.
         background_color : tuple[int, int, int] | None, optional
             Background color (B, G, R). If None, auto-detected.
 
@@ -358,7 +359,7 @@ class ObjectExtractor:
         for obj in objects:
             filename = f"{prefix}_{obj.index:04d}{extension}"
             filepath = output_dir / filename
-            cv2.imwrite(str(filepath), obj.image)
+            write_image(filepath, obj.image)
             saved_paths.append(filepath)
 
         return saved_paths

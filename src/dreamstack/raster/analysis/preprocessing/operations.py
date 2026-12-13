@@ -34,7 +34,7 @@ def to_grayscale(
     Parameters
     ----------
     image : NDArray[np.uint8]
-        Input image in BGR format.
+        Input image in RGB format.
     method : str, optional
         Conversion method:
         - "luminosity": Use human perception weights (default)
@@ -55,7 +55,7 @@ def to_grayscale(
         return image  # Already grayscale
 
     if method == "luminosity":
-        return cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)  # type: ignore[return-value]
+        return cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)  # type: ignore[return-value]
     elif method == "average":
         return np.mean(image, axis=2).astype(np.uint8)
     elif method == "lightness":
@@ -79,7 +79,7 @@ def apply_clahe(
     Parameters
     ----------
     image : NDArray[np.uint8]
-        Input image (grayscale or BGR).
+        Input image (grayscale or RGB).
     clip_limit : float, optional
         Threshold for contrast limiting. Default 3.0.
     tile_size : tuple[int, int], optional
@@ -101,11 +101,11 @@ def apply_clahe(
         return clahe.apply(image)  # type: ignore[return-value]
     else:
         # Color - apply to L channel in LAB space
-        lab = cv2.cvtColor(image, cv2.COLOR_BGR2LAB)
+        lab = cv2.cvtColor(image, cv2.COLOR_RGB2LAB)
         l_channel, a_channel, b_channel = cv2.split(lab)
         l_enhanced = clahe.apply(l_channel)
         lab_enhanced = cv2.merge((l_enhanced, a_channel, b_channel))
-        return cv2.cvtColor(lab_enhanced, cv2.COLOR_LAB2BGR)  # type: ignore[return-value]
+        return cv2.cvtColor(lab_enhanced, cv2.COLOR_LAB2RGB)  # type: ignore[return-value]
 
 
 def binarize(
@@ -201,7 +201,7 @@ def detect_edges(
     Parameters
     ----------
     image : NDArray[np.uint8]
-        Input image (grayscale or BGR).
+        Input image (grayscale or RGB).
     method : str, optional
         Edge detection method:
         - "canny": Canny edge detection (default)
@@ -333,7 +333,7 @@ def preprocess_for_contours(
     Parameters
     ----------
     image : NDArray[np.uint8]
-        Input image in BGR format.
+        Input image in RGB format.
     blur_kernel : tuple[int, int], optional
         Gaussian blur kernel size. Default (11, 11).
     clahe_clip : float, optional

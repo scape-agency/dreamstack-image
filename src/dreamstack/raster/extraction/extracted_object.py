@@ -36,7 +36,7 @@ class ExtractedObject:
     Attributes
     ----------
     image : NDArray[np.uint8]
-        The extracted object image (BGR or BGRA).
+        The extracted object image (RGB or RGBA).
     original_region : tuple[int, int, int, int]
         Region from original image (x, y, width, height).
     contour : ContourInfo | None

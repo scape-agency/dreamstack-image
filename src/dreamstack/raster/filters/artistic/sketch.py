@@ -57,7 +57,7 @@ def sketch(image: Image, detail: float = 0.5, stroke_width: int = 1) -> Image:
 
     # Convert to grayscale
     if data.ndim == 3 and data.shape[2] >= 3:
-        gray = cv2.cvtColor(data[:, :, :3], cv2.COLOR_BGR2GRAY)
+        gray = cv2.cvtColor(data[:, :, :3], cv2.COLOR_RGB2GRAY)
     else:
         gray = data[:, :, 0] if data.ndim == 3 else data
 

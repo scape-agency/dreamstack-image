@@ -41,7 +41,7 @@ def select_subject(
     identify and select the primary subject.
 
     Args:
-        image: Input image (BGR or BGRA).
+        image: Input image (RGB or RGBA).
         refine_edges: Apply edge refinement for better boundaries.
         sensitivity: Detection sensitivity (0.0-1.0).
 
@@ -52,9 +52,9 @@ def select_subject(
         >>> sel = select_subject(portrait_image)
         >>> cutout = sel.apply_to_image(portrait_image)
     """
-    # Work with BGR
+    # Work with RGB
     if image.ndim == 2:
-        src = cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
+        src = cv2.cvtColor(image, cv2.COLOR_GRAY2RGB)
     elif image.shape[2] == 4:
         src = image[:, :, :3]
     else:
@@ -62,14 +62,17 @@ def select_subject(
 
     h, w = src.shape[:2]
 
+    # cv2.saliency converts its input with BGR2GRAY, so hand it BGR.
+    bgr = np.ascontiguousarray(src[:, :, ::-1])
+
     # Use spectral residual saliency
     saliency = cv2.saliency.StaticSaliencySpectralResidual_create()  # type: ignore[attr-defined]
-    success, saliency_map = saliency.computeSaliency(src)
+    success, saliency_map = saliency.computeSaliency(bgr)
 
     if not success:
         # Fallback to fine-grained saliency
         saliency = cv2.saliency.StaticSaliencyFineGrained_create()  # type: ignore[attr-defined]
-        success, saliency_map = saliency.computeSaliency(src)
+        success, saliency_map = saliency.computeSaliency(bgr)
 
     if not success:
         # Return empty selection if saliency fails
@@ -99,7 +102,7 @@ def select_subject(
     if refine_edges:
         # Edge-aware refinement using guided filter
         try:
-            gray = cv2.cvtColor(src, cv2.COLOR_BGR2GRAY)
+            gray = cv2.cvtColor(src, cv2.COLOR_RGB2GRAY)
             mask = cv2.ximgproc.guidedFilter(  # type: ignore[attr-defined]
                 gray, mask.astype(np.float32), 8, 0.01
             ).astype(np.uint8)

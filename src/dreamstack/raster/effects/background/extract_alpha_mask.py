@@ -55,7 +55,7 @@ def extract_alpha_mask(
     foreground and black (0) represents background.
 
     Args:
-        image: Input image as numpy array (BGR, 3 channels).
+        image: Input image as numpy array (RGB or RGBA).
         config: Optional RemovalConfig for segmentation settings.
         model_name: Override model name.
         threshold: Apply binary threshold to mask (0-255). None for soft mask.

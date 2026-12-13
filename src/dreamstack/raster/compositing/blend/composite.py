@@ -80,19 +80,19 @@ def composite(
     # Ensure RGBA
     if base.ndim == 2:
         result: NDArray[np.uint8] = cv2.cvtColor(  # type: ignore[assignment]
-            base, cv2.COLOR_GRAY2BGRA
+            base, cv2.COLOR_GRAY2RGBA
         )
     elif base.shape[2] == 3:
-        result = cv2.cvtColor(base, cv2.COLOR_BGR2BGRA)  # type: ignore[assignment]
+        result = cv2.cvtColor(base, cv2.COLOR_RGB2RGBA)  # type: ignore[assignment]
     else:
         result = base.copy()
 
     if overlay.ndim == 2:
         over: NDArray[np.uint8] = cv2.cvtColor(  # type: ignore[assignment]
-            overlay, cv2.COLOR_GRAY2BGRA
+            overlay, cv2.COLOR_GRAY2RGBA
         )
     elif overlay.shape[2] == 3:
-        over = cv2.cvtColor(overlay, cv2.COLOR_BGR2BGRA)  # type: ignore[assignment]
+        over = cv2.cvtColor(overlay, cv2.COLOR_RGB2RGBA)  # type: ignore[assignment]
     else:
         over = overlay.copy()
 

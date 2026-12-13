@@ -58,16 +58,16 @@ def composite_with_mask(
 
     # Ensure mask is single channel
     if mask.ndim == 3:
-        mask = cv2.cvtColor(mask, cv2.COLOR_BGR2GRAY)  # type: ignore[assignment]
+        mask = cv2.cvtColor(mask, cv2.COLOR_RGB2GRAY)  # type: ignore[assignment]
 
     # Normalize mask to 0-1
     alpha = mask.astype(np.float32) / 255.0
 
     # Ensure same channel count
     if foreground.ndim == 2:
-        foreground = cv2.cvtColor(foreground, cv2.COLOR_GRAY2BGR)  # type: ignore[assignment]
+        foreground = cv2.cvtColor(foreground, cv2.COLOR_GRAY2RGB)  # type: ignore[assignment]
     if background.ndim == 2:
-        background = cv2.cvtColor(background, cv2.COLOR_GRAY2BGR)  # type: ignore[assignment]
+        background = cv2.cvtColor(background, cv2.COLOR_GRAY2RGB)  # type: ignore[assignment]
 
     # Handle alpha channels
     if foreground.shape[2] == 4:

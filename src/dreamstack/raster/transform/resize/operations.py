@@ -482,7 +482,7 @@ def pad_to_aspect(
     Args:
         image: Input image.
         aspect_ratio: Target aspect ratio as (width, height).
-        pad_color: Color for padding (BGR).
+        pad_color: Color for padding (RGB).
         position: Position of original image in padded result.
 
     Returns:

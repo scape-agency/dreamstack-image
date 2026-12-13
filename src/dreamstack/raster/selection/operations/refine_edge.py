@@ -66,14 +66,14 @@ def refine_edge(
 
     # Get source image
     if image.ndim == 2:
-        src = cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
+        src = cv2.cvtColor(image, cv2.COLOR_GRAY2RGB)
     elif image.shape[2] == 4:
         src = image[:, :, :3]
     else:
         src = image
 
     # Edge detection on image
-    gray = cv2.cvtColor(src, cv2.COLOR_BGR2GRAY)
+    gray = cv2.cvtColor(src, cv2.COLOR_RGB2GRAY)
     edges = cv2.Canny(gray, 50, 150)
 
     # Find edges near selection boundary

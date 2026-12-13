@@ -46,7 +46,7 @@ def draw_matches(
     matches : MatchResult, MultiMatchResult, or list
         Matches to visualize.
     color : tuple[int, int, int], optional
-        Rectangle color (BGR). Default is green.
+        Rectangle color (RGB). Default is green.
     thickness : int, optional
         Line thickness. Default is 2.
     show_score : bool, optional

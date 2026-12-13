@@ -49,13 +49,13 @@ def apply_alpha_from_mask(
 
     # Ensure image is 3 channel
     if image.ndim == 2:
-        image = cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)  # type: ignore[assignment]
+        image = cv2.cvtColor(image, cv2.COLOR_GRAY2RGB)  # type: ignore[assignment]
     elif image.shape[2] == 4:
         image = image[:, :, :3]
 
     # Ensure mask is single channel
     if mask.ndim == 3:
-        mask = cv2.cvtColor(mask, cv2.COLOR_BGR2GRAY)  # type: ignore[assignment]
+        mask = cv2.cvtColor(mask, cv2.COLOR_RGB2GRAY)  # type: ignore[assignment]
 
     # Resize mask if needed
     if mask.shape[:2] != image.shape[:2]:

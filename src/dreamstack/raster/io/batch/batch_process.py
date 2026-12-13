@@ -27,6 +27,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from dreamstack.raster._cv_files import read_image, write_image
 from dreamstack.raster.io.batch.batch_config import BatchConfig
 from dreamstack.raster.io.batch.batch_result import BatchResult
 from dreamstack.raster.io.batch.find_images import find_images
@@ -83,7 +84,6 @@ def batch_process(
         ... )
         >>> print(f"Processed {result.successful}/{result.total} images")
     """
-    import cv2  # pylint: disable=import-outside-toplevel
 
     if config is None:
         config = BatchConfig()
@@ -119,7 +119,7 @@ def batch_process(
             out_path.parent.mkdir(parents=True, exist_ok=True)
 
             # Load image
-            image = cv2.imread(str(image_path), cv2.IMREAD_UNCHANGED)
+            image = read_image(image_path)
             if image is None:
                 return None, f"Failed to load: {image_path}"
 
@@ -127,7 +127,7 @@ def batch_process(
             processed = processor(image)
 
             # Save
-            cv2.imwrite(str(out_path), processed)
+            write_image(out_path, processed)
 
             return out_path, None
 

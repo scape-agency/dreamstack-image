@@ -48,7 +48,7 @@ def image_to_base64(
     """Encode image array to base64 string.
 
     Args:
-        image: Input image (BGR or RGB, 3-4 channels).
+        image: Input image (RGB or RGBA, or grayscale).
         image_format: Output format.
         quality: Compression quality for JPEG/WebP.
 
@@ -59,23 +59,10 @@ def image_to_base64(
         >>> b64 = image_to_base64(image, format="jpeg")
         >>> # Use for embedding in HTML/JSON
     """
-    import cv2  # pylint: disable=import-outside-toplevel
-
     # pylint: disable=import-outside-toplevel
     from PIL import Image
 
-    # Convert BGR to RGB for PIL
-    if image.ndim == 3:
-        if image.shape[2] == 3:
-            rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-        elif image.shape[2] == 4:
-            rgb = cv2.cvtColor(image, cv2.COLOR_BGRA2RGBA)
-        else:
-            rgb = image
-    else:
-        rgb = image
-
-    pil_image = Image.fromarray(rgb)
+    pil_image = Image.fromarray(image)
     buffer = BytesIO()
 
     # Save with appropriate format

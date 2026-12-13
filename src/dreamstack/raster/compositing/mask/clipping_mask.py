@@ -55,11 +55,11 @@ def create_clipping_mask(
         >>> # Clip a texture to a shape
         >>> result = create_clipping_mask(texture, shape_layer)
     """
-    # Ensure both are BGRA
+    # Ensure both are RGBA
     if content.ndim == 2:
-        result = cv2.cvtColor(content, cv2.COLOR_GRAY2BGRA)
+        result = cv2.cvtColor(content, cv2.COLOR_GRAY2RGBA)
     elif content.shape[2] == 3:
-        result = cv2.cvtColor(content, cv2.COLOR_BGR2BGRA)
+        result = cv2.cvtColor(content, cv2.COLOR_RGB2RGBA)
     else:
         result = content.copy()
 
@@ -70,7 +70,7 @@ def create_clipping_mask(
         clip_alpha = clip_to[:, :, 3]
     else:
         # Use luminosity if no alpha
-        clip_alpha = cv2.cvtColor(clip_to, cv2.COLOR_BGR2GRAY)
+        clip_alpha = cv2.cvtColor(clip_to, cv2.COLOR_RGB2GRAY)
 
     # Resize if needed
     if clip_alpha.shape[:2] != result.shape[:2]:
@@ -82,7 +82,7 @@ def create_clipping_mask(
         clip_f = clip_alpha.astype(np.float32) / 255.0
         result[:, :, 3] = (content_alpha * clip_f * 255).astype(np.uint8)
     else:
-        result = cv2.cvtColor(result, cv2.COLOR_BGR2BGRA)
+        result = cv2.cvtColor(result, cv2.COLOR_RGB2RGBA)
         result[:, :, 3] = clip_alpha
 
     return result

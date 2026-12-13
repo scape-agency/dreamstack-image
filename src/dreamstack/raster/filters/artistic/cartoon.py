@@ -68,7 +68,7 @@ def cartoon(
         color = (color // div) * div
 
         # Get edges
-        gray = cv2.cvtColor(data[:, :, :3], cv2.COLOR_BGR2GRAY)
+        gray = cv2.cvtColor(data[:, :, :3], cv2.COLOR_RGB2GRAY)
         # Apply Gaussian blur to reduce noise before edge detection
         blurred = cv2.GaussianBlur(gray, (5, 5), 0)
         # Use Canny edge detection with edge_threshold
@@ -77,7 +77,7 @@ def cartoon(
         edges = 255 - cv2.dilate(canny_edges, np.ones((2, 2), np.uint8))
 
         # Combine
-        edges_3d = cv2.cvtColor(edges, cv2.COLOR_GRAY2BGR)
+        edges_3d = cv2.cvtColor(edges, cv2.COLOR_GRAY2RGB)
         result = cv2.bitwise_and(color, edges_3d)
 
         if data.shape[2] == 4:

@@ -43,7 +43,7 @@ def select_focus(
     and edge detection.
 
     Args:
-        image: Input image (BGR or BGRA).
+        image: Input image (RGB or RGBA).
         threshold: Focus threshold (0.0-1.0, higher = stricter).
         blur_detection_size: Kernel size for blur detection.
 
@@ -59,7 +59,7 @@ def select_focus(
     if image.ndim == 2:
         gray = image
     elif image.shape[2] >= 3:
-        gray = cv2.cvtColor(image[:, :, :3], cv2.COLOR_BGR2GRAY)
+        gray = cv2.cvtColor(image[:, :, :3], cv2.COLOR_RGB2GRAY)
     else:
         gray = image[:, :, 0]
 

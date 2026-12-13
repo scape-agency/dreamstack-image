@@ -68,7 +68,7 @@ def watercolor(
             smoothed = cv2.bilateralFilter(smoothed, 9, 75, 75)
 
         # Add edge darkening based on edge_threshold
-        gray = cv2.cvtColor(smoothed, cv2.COLOR_BGR2GRAY)
+        gray = cv2.cvtColor(smoothed, cv2.COLOR_RGB2GRAY)
         # Scale threshold: lower edge_threshold = more edges detected
         block_size = max(3, int(9 * (1 - edge_threshold * 0.5)))
         if block_size % 2 == 0:
@@ -84,7 +84,7 @@ def watercolor(
         )
 
         # Combine
-        edges_3d = cv2.cvtColor(edges, cv2.COLOR_GRAY2BGR)
+        edges_3d = cv2.cvtColor(edges, cv2.COLOR_GRAY2RGB)
         result = cv2.bitwise_and(smoothed, edges_3d)
 
         if data.shape[2] == 4:

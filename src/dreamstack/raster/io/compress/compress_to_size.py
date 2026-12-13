@@ -54,7 +54,7 @@ def compress_to_size(
     the specified size limit.
 
     Args:
-        image: Input image (BGR, 3 channels).
+        image: Input image (RGB, RGBA or grayscale).
         max_size_kb: Maximum file size in kilobytes.
         output_format: Output format (jpeg, webp, png).
         min_quality: Minimum acceptable quality.
@@ -69,20 +69,10 @@ def compress_to_size(
         >>> result.save("optimized.jpg")
         >>> print(f"Final size: {result.size_kb:.1f}KB at quality {result.quality}")
     """
-    import cv2
-
     # pylint: disable=import-outside-toplevel
     from PIL import Image
 
-    # Convert BGR to RGB for PIL
-    if image.ndim == 3 and image.shape[2] == 3:
-        rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-    elif image.ndim == 3 and image.shape[2] == 4:
-        rgb = cv2.cvtColor(image, cv2.COLOR_BGRA2RGBA)
-    else:
-        rgb = image
-
-    pil_image = Image.fromarray(rgb)
+    pil_image = Image.fromarray(image)
 
     # Determine format-specific settings
     if output_format == "jpeg":

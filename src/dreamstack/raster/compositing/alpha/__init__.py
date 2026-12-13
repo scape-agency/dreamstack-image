@@ -37,9 +37,9 @@ def alpha_composite(
     Parameters
     ----------
     foreground : NDArray[np.uint8]
-        Foreground image with alpha (BGRA).
+        Foreground image with alpha (RGBA).
     background : NDArray[np.uint8]
-        Background image (BGR or BGRA).
+        Background image (RGB or RGBA).
     position : tuple[int, int], optional
         Position to place foreground (x, y). Default is (0, 0).
 
@@ -53,14 +53,14 @@ def alpha_composite(
     # Ensure both have alpha
     if foreground.shape[2] == 3:
         fg: NDArray[np.uint8] = cv2.cvtColor(  # type: ignore[assignment]
-            foreground, cv2.COLOR_BGR2BGRA
+            foreground, cv2.COLOR_RGB2RGBA
         )
     else:
         fg = foreground
 
     if background.shape[2] == 3:
         result: NDArray[np.uint8] = cv2.cvtColor(  # type: ignore[assignment]
-            background, cv2.COLOR_BGR2BGRA
+            background, cv2.COLOR_RGB2RGBA
         )
     else:
         result = background.copy()
@@ -118,7 +118,7 @@ def extract_alpha(image: NDArray[np.uint8]) -> NDArray[np.uint8]:
     Parameters
     ----------
     image : NDArray[np.uint8]
-        Input image (BGRA).
+        Input image (RGBA).
 
     Returns
     -------
@@ -143,19 +143,19 @@ def set_alpha(
     Parameters
     ----------
     image : NDArray[np.uint8]
-        Input image (BGR or BGRA).
+        Input image (RGB or RGBA).
     alpha : NDArray[np.uint8]
         Alpha channel.
 
     Returns
     -------
     NDArray[np.uint8]
-        Image with alpha (BGRA).
+        Image with alpha (RGBA).
     """
     if image.ndim == 2:
-        image = cv2.cvtColor(image, cv2.COLOR_GRAY2BGRA)  # type: ignore[assignment]
+        image = cv2.cvtColor(image, cv2.COLOR_GRAY2RGBA)  # type: ignore[assignment]
     elif image.shape[2] == 3:
-        image = cv2.cvtColor(image, cv2.COLOR_BGR2BGRA)  # type: ignore[assignment]
+        image = cv2.cvtColor(image, cv2.COLOR_RGB2RGBA)  # type: ignore[assignment]
     else:
         image = image.copy()
 
@@ -169,7 +169,7 @@ def premultiply_alpha(image: NDArray[np.uint8]) -> NDArray[np.float32]:
     Parameters
     ----------
     image : NDArray[np.uint8]
-        BGRA image.
+        RGBA image.
 
     Returns
     -------
@@ -196,7 +196,7 @@ def unpremultiply_alpha(image: NDArray[np.float32]) -> NDArray[np.uint8]:
     Returns
     -------
     NDArray[np.uint8]
-        BGRA image.
+        RGBA image.
     """
     result = image.copy()
 

@@ -72,7 +72,7 @@ def merge_layers(
 
     Args:
         layers: Sequence of LayerInfo objects (bottom to top).
-        background_color: Background fill color (BGRA).
+        background_color: Background fill color (RGBA).
         output_size: Output size (width, height). Auto-calculated if None.
 
     Returns:

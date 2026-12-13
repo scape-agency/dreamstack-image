@@ -15,14 +15,12 @@ augmentation, batch processing, and common transformations.
 
 Example Usage
 -------------
+>>> from dreamstack.raster import Image
 >>> from dreamstack.raster.ml import preprocess
 >>>
->>> # Preprocess image for neural network
->>> img = cv2.imread("image.jpg")
->>> processed = preprocess.normalize_for_model(img, model_type="resnet")
->>>
->>> # Apply augmentation pipeline
->>> augmented = preprocess.augment(img, rotation=True, flip=True)
+>>> # Images are RGB; pass color_mode="bgr" for models trained on BGR input.
+>>> img = Image.open("image.jpg").to_numpy()[:, :, :3]
+>>> x = preprocess(img, target_size=(224, 224), normalization="imagenet")
 """
 
 from .add_batch_dim import add_batch_dim

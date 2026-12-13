@@ -54,7 +54,7 @@ def estimate_depth(
     as a float32 array.
 
     Args:
-        image: Input image (BGR or RGB, 3 channels).
+        image: Input image (RGB, 3 channels).
         model_name: HuggingFace model identifier.
         invert: Invert depth (closer = brighter).
         return_normalized: Return normalized (0-1) depth map.
@@ -311,7 +311,7 @@ def save_depth_ply(
 
     Args:
         depth: Depth map (normalized 0-1 or absolute values).
-        image: Color image (BGR, same dimensions as depth).
+        image: Color image (RGB, same dimensions as depth).
         output_path: Output .ply file path.
         spacing: Horizontal spacing between points.
         z_multiplier: Scale factor for depth (z) values.
@@ -340,8 +340,7 @@ def save_depth_ply(
             dtype=np.uint8,
         )
 
-    # Convert BGR to RGB
-    rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)  # pylint: disable=no-member
+    rgb = image[:, :, :3]
 
     h, w = depth.shape
     points = []

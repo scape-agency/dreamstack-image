@@ -47,7 +47,7 @@ def magic_wand(
     or color distance for non-contiguous selection.
 
     Args:
-        image: Input image (BGR or BGRA).
+        image: Input image (RGB or RGBA).
         x: X-coordinate of seed point.
         y: Y-coordinate of seed point.
         tolerance: Color tolerance (0-255).
@@ -65,9 +65,9 @@ def magic_wand(
     _ = sample_all_layers  # Reserved for multi-layer sampling
     h, w = image.shape[:2]
 
-    # Get source image (BGR only for flood fill)
+    # Get source image (3 channels for flood fill)
     if image.ndim == 2:
-        src = cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
+        src = cv2.cvtColor(image, cv2.COLOR_GRAY2RGB)
     elif image.shape[2] == 4:
         src = image[:, :, :3].copy()
     else:

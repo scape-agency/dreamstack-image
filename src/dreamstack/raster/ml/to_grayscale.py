@@ -30,7 +30,7 @@ def to_grayscale(
     Parameters
     ----------
     image : NDArray[np.uint8]
-        Input BGR/RGB image.
+        Input RGB(A) image.
     method : str, optional
         Conversion method:
         - "luminance": Perceptual weights (default)
@@ -46,12 +46,11 @@ def to_grayscale(
         return image
 
     if method == "cv2":
-        return cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+        return cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)
 
     elif method == "average":
         return np.mean(image, axis=2).astype(np.uint8)
 
     else:  # luminance
-        # Assumes BGR
-        b, g, r = image[:, :, 0], image[:, :, 1], image[:, :, 2]
+        r, g, b = image[:, :, 0], image[:, :, 1], image[:, :, 2]
         return (0.299 * r + 0.587 * g + 0.114 * b).astype(np.uint8)

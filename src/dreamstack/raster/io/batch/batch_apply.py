@@ -26,6 +26,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from dreamstack.raster._cv_files import read_image, write_image
 from dreamstack.raster.io.batch.batch_config import BatchConfig
 from dreamstack.raster.io.batch.batch_result import BatchResult
 
@@ -66,7 +67,6 @@ def batch_apply(
         >>> images = [Path("a.jpg"), Path("b.jpg")]
         >>> result = batch_apply(images, my_filter)
     """
-    import cv2  # pylint: disable=import-outside-toplevel
 
     if config is None:
         config = BatchConfig()
@@ -94,12 +94,12 @@ def batch_apply(
                 return None, "skipped"
 
             # Load, process, save
-            image = cv2.imread(str(img_path), cv2.IMREAD_UNCHANGED)
+            image = read_image(img_path)
             if image is None:
                 return None, f"Failed to load: {img_path}"
 
             processed = processor(image)
-            cv2.imwrite(str(out_path), processed)
+            write_image(out_path, processed)
 
             return out_path, None
 

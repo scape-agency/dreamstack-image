@@ -29,6 +29,7 @@ from pathlib import Path
 import cv2
 from numpy.typing import NDArray
 
+from dreamstack.raster._cv_files import write_image
 from dreamstack.raster.analysis.contour.detector import DetectionConfig
 from dreamstack.raster.analysis.preprocessing.processor import (
     PreprocessingConfig,
@@ -395,9 +396,7 @@ class BatchPipeline:
             )
 
         if output_path:
-            cv2.imwrite(
-                str(output_path), annotated
-            )  # pylint: disable=no-member
+            write_image(output_path, annotated)
 
         return annotated
 

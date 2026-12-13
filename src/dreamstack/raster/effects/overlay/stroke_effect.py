@@ -60,11 +60,11 @@ def stroke_effect(
     Example:
         >>> result = stroke_effect(image, (255, 255, 255), size=5)
     """
-    # Ensure BGRA
+    # Ensure RGBA
     if image.ndim == 2:
-        img = cv2.cvtColor(image, cv2.COLOR_GRAY2BGRA)
+        img = cv2.cvtColor(image, cv2.COLOR_GRAY2RGBA)
     elif image.shape[2] == 3:
-        img = cv2.cvtColor(image, cv2.COLOR_BGR2BGRA)
+        img = cv2.cvtColor(image, cv2.COLOR_RGB2RGBA)
     else:
         img = image
 

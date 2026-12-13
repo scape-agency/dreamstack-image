@@ -60,11 +60,11 @@ def outer_glow(
     Example:
         >>> result = outer_glow(image, color=(255, 200, 0), blur=20)
     """
-    # Ensure BGRA
+    # Ensure RGBA
     if image.ndim == 2:
-        img = cv2.cvtColor(image, cv2.COLOR_GRAY2BGRA)
+        img = cv2.cvtColor(image, cv2.COLOR_GRAY2RGBA)
     elif image.shape[2] == 3:
-        img = cv2.cvtColor(image, cv2.COLOR_BGR2BGRA)
+        img = cv2.cvtColor(image, cv2.COLOR_RGB2RGBA)
     else:
         img = image
 

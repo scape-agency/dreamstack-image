@@ -69,7 +69,7 @@ def luminosity_mask(
         # Use ITU-R BT.601 luminosity
         rgb = image[:, :, :3].astype(np.float32) / 255.0
         luminosity = (
-            0.299 * rgb[:, :, 2] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 0]
+            0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
         )
 
     # Create base mask

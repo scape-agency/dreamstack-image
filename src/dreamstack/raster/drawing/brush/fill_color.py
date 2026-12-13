@@ -73,24 +73,24 @@ def fill_color(
     if not (0 <= x < w and 0 <= y < h):
         return result
 
-    # Ensure BGR for cv2
+    # Ensure RGB for cv2
     if result.ndim == 2:
-        result = cv2.cvtColor(result, cv2.COLOR_GRAY2BGR)
+        result = cv2.cvtColor(result, cv2.COLOR_GRAY2RGB)
 
     has_alpha = result.shape[2] == 4
     if has_alpha:
         # cv2.floodFill needs a contiguous array, not a channel view.
-        bgr = np.ascontiguousarray(result[:, :, :3])
+        rgb = np.ascontiguousarray(result[:, :, :3])
         alpha = result[:, :, 3].copy()
     else:
-        bgr = result
+        rgb = result
         alpha = None
 
     # Create mask (must be 2 pixels larger)
     mask = np.zeros((h + 2, w + 2), dtype=np.uint8)
 
     # Arrays are RGB(A) (doc/conventions.md); keep that channel order.
-    fill_bgr = tuple(int(c) for c in color[:3])
+    fill_rgb = tuple(int(c) for c in color[:3])
     fill_alpha = int(color[3]) if len(color) == 4 else 255
 
     if contiguous:
@@ -99,26 +99,26 @@ def fill_color(
         hi_diff = (tolerance, tolerance, tolerance)
         flags = 4 | (255 << 8)
 
-        cv2.floodFill(bgr, mask, (x, y), fill_bgr, lo_diff, hi_diff, flags)
+        cv2.floodFill(rgb, mask, (x, y), fill_rgb, lo_diff, hi_diff, flags)
         if alpha is not None:
             alpha[mask[1:-1, 1:-1] == 255] = fill_alpha
     else:
         # Select all similar colors
-        target_color = bgr[y, x].astype(np.int32)
-        diff = np.abs(bgr.astype(np.int32) - target_color)
+        target_color = rgb[y, x].astype(np.int32)
+        diff = np.abs(rgb.astype(np.int32) - target_color)
         similar = np.all(diff <= tolerance, axis=2)
 
-        bgr[similar] = fill_bgr
+        rgb[similar] = fill_rgb
 
         if alpha is not None:
             alpha[similar] = fill_alpha
 
     # Recombine with alpha
     if has_alpha:
-        result[:, :, :3] = bgr
+        result[:, :, :3] = rgb
         if alpha is not None:
             result[:, :, 3] = alpha
     else:
-        result = bgr
+        result = rgb
 
     return result

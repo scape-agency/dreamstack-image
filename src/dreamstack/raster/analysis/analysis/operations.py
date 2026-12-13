@@ -36,7 +36,7 @@ def get_dominant_color(
     Parameters
     ----------
     image : NDArray[np.uint8]
-        Input image in BGR format.
+        Input image in RGB format.
     k : int, optional
         Number of color clusters. Default 1 (single dominant color).
     max_iterations : int, optional
@@ -47,12 +47,12 @@ def get_dominant_color(
     Returns
     -------
     NDArray[np.int32]
-        Dominant color as BGR array [B, G, R].
+        Dominant color as RGB array [R, G, B].
 
     Examples
     --------
     >>> dominant = get_dominant_color(image)
-    >>> print(f"Dominant color: BGR({dominant[0]}, {dominant[1]}, {dominant[2]})")
+    >>> print(f"Dominant color: RGB({dominant[0]}, {dominant[1]}, {dominant[2]})")
     """
     # Reshape image to list of pixels
     data = image.reshape((-1, 3)).astype(np.float32)
@@ -90,7 +90,7 @@ def get_dominant_colors(
     Parameters
     ----------
     image : NDArray[np.uint8]
-        Input image in BGR format.
+        Input image in RGB format.
     k : int, optional
         Number of color clusters. Default 5.
     max_iterations : int, optional
@@ -102,7 +102,7 @@ def get_dominant_colors(
     -------
     list[tuple[NDArray[np.int32], float]]
         List of (color, proportion) tuples, sorted by proportion descending.
-        Colors are BGR arrays, proportions are 0-1 floats.
+        Colors are RGB arrays, proportions are 0-1 floats.
 
     Examples
     --------
@@ -154,17 +154,17 @@ def get_most_common_color(
     Parameters
     ----------
     image : NDArray[np.uint8]
-        Input image in BGR format.
+        Input image in RGB format.
 
     Returns
     -------
     NDArray[np.uint8]
-        Most common color as BGR array.
+        Most common color as RGB array.
 
     Examples
     --------
     >>> common = get_most_common_color(image)
-    >>> print(f"Most common: BGR({common[0]}, {common[1]}, {common[2]})")
+    >>> print(f"Most common: RGB({common[0]}, {common[1]}, {common[2]})")
     """
     # Reshape to list of pixels
     pixels = image.reshape(-1, 3)
@@ -187,7 +187,7 @@ def find_background_color(
     Parameters
     ----------
     image : NDArray[np.uint8]
-        Input image in BGR format.
+        Input image in RGB format.
     edge_sample_percent : float, optional
         Percentage of image edges to sample. Default 0.1 (10%).
     method : str, optional
@@ -200,7 +200,7 @@ def find_background_color(
     Returns
     -------
     NDArray[np.int32]
-        Estimated background color as BGR array.
+        Estimated background color as RGB array.
 
     Examples
     --------
@@ -260,7 +260,7 @@ def adjust_background_color(
     Parameters
     ----------
     color : NDArray
-        Input BGR color.
+        Input RGB color.
     min_brightness : int, optional
         Minimum allowed channel value. Default 25.
     max_brightness : int, optional
@@ -273,7 +273,7 @@ def adjust_background_color(
     Returns
     -------
     NDArray[np.int32]
-        Adjusted BGR color.
+        Adjusted RGB color.
 
     Examples
     --------
@@ -310,7 +310,7 @@ def create_gradient_background(
     size : tuple[int, int]
         Output image size as (width, height).
     center_color : NDArray
-        Color at the center/start (BGR).
+        Color at the center/start (RGB).
     darken_factor : float, optional
         Factor to darken the edge/end color. Default 0.8.
     gradient_type : str, optional
@@ -327,7 +327,7 @@ def create_gradient_background(
     Examples
     --------
     >>> bg = create_gradient_background((800, 600), np.array([200, 200, 200]))
-    >>> cv2.imwrite("background.jpg", bg)
+    >>> Image.from_numpy(bg).save("background.jpg")  # dreamstack.raster.Image
     """
     width, height = size
     center_color = np.array(center_color, dtype=np.float32)

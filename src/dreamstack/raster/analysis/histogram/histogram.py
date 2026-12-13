@@ -51,7 +51,7 @@ def histogram(
         # Convert to grayscale for single histogram
         gray = cv2.cvtColor(
             image,
-            cv2.COLOR_BGR2GRAY,
+            cv2.COLOR_RGB2GRAY,
         )
     else:
         gray = image

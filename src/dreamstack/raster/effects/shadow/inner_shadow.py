@@ -62,11 +62,11 @@ def inner_shadow(
     Example:
         >>> result = inner_shadow(image, offset=(2, 2), blur=5)
     """
-    # Ensure BGRA
+    # Ensure RGBA
     if image.ndim == 2:
-        img = cv2.cvtColor(image, cv2.COLOR_GRAY2BGRA)
+        img = cv2.cvtColor(image, cv2.COLOR_GRAY2RGBA)
     elif image.shape[2] == 3:
-        img = cv2.cvtColor(image, cv2.COLOR_BGR2BGRA)
+        img = cv2.cvtColor(image, cv2.COLOR_RGB2RGBA)
     else:
         img = image.copy()
 

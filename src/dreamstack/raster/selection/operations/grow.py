@@ -58,7 +58,7 @@ def grow(
 
     # Get source image
     if image.ndim == 2:
-        src = cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
+        src = cv2.cvtColor(image, cv2.COLOR_GRAY2RGB)
     elif image.shape[2] == 4:
         src = image[:, :, :3]
     else:

@@ -144,7 +144,7 @@ class ImageUpscaler(BaseUpscaler):
         """Upscale an image using the loaded model.
 
         Args:
-            image: Input image (BGR, 3 channels).
+            image: Input image (RGB, 3 channels; alpha is dropped).
 
         Returns:
             Upscaled image.
@@ -171,16 +171,14 @@ class ImageUpscaler(BaseUpscaler):
         """Convert image to model input tensor.
 
         Args:
-            image: Input BGR image.
+            image: Input RGB image.
 
         Returns:
             PyTorch tensor ready for model.
         """
-        import cv2  # pylint: disable=import-outside-toplevel
         import torch  # pylint: disable=import-outside-toplevel
 
-        # Convert BGR to RGB
-        rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+        rgb = np.ascontiguousarray(image[:, :, :3])
 
         # Convert to tensor [C, H, W] and normalize to [0, 1]
         tensor = torch.from_numpy(rgb).float().permute(2, 0, 1) / 255.0
@@ -195,18 +193,13 @@ class ImageUpscaler(BaseUpscaler):
             output: Model output tensor.
 
         Returns:
-            BGR image as numpy array.
+            RGB image as numpy array.
         """
-        import cv2  # pylint: disable=import-outside-toplevel
-
         # Remove batch dimension and convert to numpy
         result = output.squeeze(0).permute(1, 2, 0).cpu().numpy()  # type: ignore[union-attr]
 
         # Scale back to [0, 255] and clip
-        result = (result * 255).clip(0, 255).astype(np.uint8)
-
-        # Convert RGB to BGR
-        return cv2.cvtColor(result, cv2.COLOR_RGB2BGR)
+        return np.ascontiguousarray((result * 255).clip(0, 255).astype(np.uint8))
 
     def upscale_tiled(
         self,

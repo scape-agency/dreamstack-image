@@ -49,7 +49,7 @@ def color_sampler(
     Returns
     -------
     tuple
-        Average BGR color.
+        Average RGB color.
     """
     if radius == 0:
         return sample_color(image, x, y)

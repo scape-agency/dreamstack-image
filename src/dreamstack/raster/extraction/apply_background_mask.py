@@ -41,7 +41,7 @@ def apply_background_mask(
     Parameters
     ----------
     image : NDArray[np.uint8]
-        Input image in BGR format.
+        Input image in RGB format.
     background_color : tuple[int, int, int]
         Replacement background color (B, G, R).
     threshold_offset : int, optional
@@ -57,7 +57,7 @@ def apply_background_mask(
     >>> masked = apply_background_mask(image, (255, 255, 255))  # White bg
     """
     # Detect edges and find main object
-    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    gray = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)
     # Use threshold_offset to adjust edge detection sensitivity
     base_low = 50
     base_high = 150

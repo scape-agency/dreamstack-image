@@ -31,6 +31,7 @@ from pathlib import Path
 
 import cv2
 
+from dreamstack.raster._cv_files import read_image, write_image
 from dreamstack.raster.detection.config import DetectionConfig
 from dreamstack.raster.detection.extractor import (
     DetectionExtractor,
@@ -329,7 +330,7 @@ class DetectionPipeline:
             Number of objects extracted.
         """
         # Load image
-        image = cv2.imread(str(image_path))
+        image = read_image(image_path, cv2.IMREAD_COLOR)
         if image is None:
             raise ValueError(f"Failed to load image: {image_path}")
 
@@ -381,7 +382,7 @@ class DetectionPipeline:
         if save_extracted:
             for ext in extractions:
                 output_path = image_output_dir / ext.filename
-                cv2.imwrite(str(output_path), ext.image)
+                write_image(output_path, ext.image)
 
         # Save metadata
         if save_metadata_json:
@@ -423,7 +424,7 @@ class DetectionPipeline:
         image_path = Path(image_path)
         output_dir = Path(output_dir)
 
-        image = cv2.imread(str(image_path))
+        image = read_image(image_path, cv2.IMREAD_COLOR)
         if image is None:
             raise ValueError(f"Failed to load image: {image_path}")
 
@@ -441,7 +442,7 @@ class DetectionPipeline:
         image_output_dir.mkdir(parents=True, exist_ok=True)
 
         for ext in extractions:
-            cv2.imwrite(str(image_output_dir / ext.filename), ext.image)
+            write_image(image_output_dir / ext.filename, ext.image)
 
         save_metadata(metadata, image_output_dir / "metadata.json")
 

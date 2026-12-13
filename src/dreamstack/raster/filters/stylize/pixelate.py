@@ -62,7 +62,7 @@ def pixelate(
     and scaling back up.
 
     Args:
-        image: Input image (BGR, 3 channels).
+        image: Input image (RGB, 3 channels).
         pixel_size: Size of each pixel block (larger = more pixelated).
         preserve_colors: Keep original color values in each block.
 
@@ -115,10 +115,10 @@ def mosaic(
     Similar to pixelate but with optional visible grid separating tiles.
 
     Args:
-        image: Input image (BGR, 3 channels).
+        image: Input image (RGB, 3 channels).
         tile_size: Size of each tile.
         show_grid: Draw grid lines between tiles.
-        grid_color: Color of grid lines (BGR).
+        grid_color: Color of grid lines (RGB).
         grid_thickness: Thickness of grid lines.
 
     Returns:
@@ -162,7 +162,7 @@ def quantize_colors(
     Uses k-means clustering to find optimal color palette.
 
     Args:
-        image: Input image (BGR, 3 channels).
+        image: Input image (RGB, 3 channels).
         n_colors: Number of colors in the output palette.
         method: Quantization method (kmeans only for now).
         max_iterations: Maximum k-means iterations.
@@ -214,7 +214,7 @@ def match_to_palette(
     Each pixel is replaced with the closest color from the palette.
 
     Args:
-        image: Input image (BGR, 3 channels).
+        image: Input image (RGB, 3 channels).
         palette: List of RGB color tuples.
         color_space: Color space for distance calculation (rgb, lab).
 
@@ -236,29 +236,28 @@ def match_to_palette(
     if not palette:
         return image.copy()
 
-    # Convert palette to array (BGR for OpenCV)
-    palette_bgr = np.array([[b, g, r] for r, g, b in palette], dtype=np.uint8)
+    palette_rgb = np.array([tuple(c)[:3] for c in palette], dtype=np.uint8)
 
     h, w = image.shape[:2]
 
     if color_space == "lab":
         # Convert to LAB for perceptual color matching
-        img_lab = cv2.cvtColor(image, cv2.COLOR_BGR2LAB).astype(
+        img_lab = cv2.cvtColor(image, cv2.COLOR_RGB2LAB).astype(
             np.float32
         )  # pylint: disable=no-member
         pixels = img_lab.reshape(-1, 3)
 
         # Convert palette to LAB
-        palette_reshaped = palette_bgr.reshape((1, -1, 3))
+        palette_reshaped = palette_rgb.reshape((1, -1, 3))
         palette_lab = cv2.cvtColor(
-            palette_reshaped, cv2.COLOR_BGR2LAB
+            palette_reshaped, cv2.COLOR_RGB2LAB
         ).astype(  # pylint: disable=no-member
             np.float32
         )
         palette_lab = palette_lab.reshape(-1, 3)
     else:
         pixels = image.reshape(-1, 3).astype(np.float32)
-        palette_lab = palette_bgr.astype(np.float32)
+        palette_lab = palette_rgb.astype(np.float32)
 
     # Find closest palette color for each pixel
     # Using broadcasting for efficiency
@@ -271,7 +270,7 @@ def match_to_palette(
     indices = np.argmin(distances, axis=1)
 
     # Map to palette colors
-    result = palette_bgr[indices].reshape(h, w, 3)
+    result = palette_rgb[indices].reshape(h, w, 3)
 
     return result
 
@@ -285,7 +284,7 @@ def posterize(
     Reduces the number of color levels per channel.
 
     Args:
-        image: Input image (BGR, 3 channels).
+        image: Input image (RGB, 3 channels).
         levels: Number of levels per channel (2-256).
 
     Returns:
@@ -323,7 +322,7 @@ def pixelate_and_quantize(
     Process: quantize colors first, then pixelate.
 
     Args:
-        image: Input image (BGR, 3 channels).
+        image: Input image (RGB, 3 channels).
         pixel_size: Size of pixel blocks.
         n_colors: Number of colors in palette.
 

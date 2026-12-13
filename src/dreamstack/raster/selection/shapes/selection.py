@@ -128,7 +128,7 @@ class Selection:
         """Apply selection as alpha to an image.
 
         Args:
-            image: Input image (BGR or BGRA).
+            image: Input image (RGB or RGBA).
             fill_color: Color to fill unselected areas.
 
         Returns:
@@ -136,11 +136,11 @@ class Selection:
         """
         import cv2
 
-        # Ensure BGRA
+        # Ensure RGBA
         if image.ndim == 2:
-            result = cv2.cvtColor(image, cv2.COLOR_GRAY2BGRA)
+            result = cv2.cvtColor(image, cv2.COLOR_GRAY2RGBA)
         elif image.shape[2] == 3:
-            result = cv2.cvtColor(image, cv2.COLOR_BGR2BGRA)
+            result = cv2.cvtColor(image, cv2.COLOR_RGB2RGBA)
         else:
             result = image.copy()
 

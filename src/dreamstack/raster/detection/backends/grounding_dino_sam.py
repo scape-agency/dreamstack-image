@@ -250,7 +250,7 @@ class GroundingDinoSamDetector(BaseDetector):
         Parameters
         ----------
         image : NDArray[np.uint8]
-            Input image (BGR format, HxWxC).
+            Input image (RGB or RGBA, HxWxC).
         prompts : list[str] | str | None
             Optional prompts override. Uses configured prompts if None.
 
@@ -266,10 +266,7 @@ class GroundingDinoSamDetector(BaseDetector):
 
         h, w = image.shape[:2]
 
-        # Convert BGR to RGB for models
-        import cv2  # pylint: disable=import-outside-toplevel
-
-        image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+        image_rgb = np.ascontiguousarray(image[:, :, :3])
 
         # Run Grounding DINO
         boxes, labels, confidences = self._run_grounding_dino(image_rgb)

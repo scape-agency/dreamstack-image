@@ -130,7 +130,7 @@ def remap_grayscale(
     if image.ndim == 3:
         gray = np.asarray(
             cv2.cvtColor(
-                image, cv2.COLOR_BGR2GRAY
+                image, cv2.COLOR_RGB2GRAY
             ),  # pylint: disable=no-member
             dtype=np.uint8,
         )
@@ -171,7 +171,7 @@ def auto_remap(
     # Calculate percentiles
     if image.ndim == 3:
         gray = cv2.cvtColor(
-            image, cv2.COLOR_BGR2GRAY
+            image, cv2.COLOR_RGB2GRAY
         )  # pylint: disable=no-member
     else:
         gray = image

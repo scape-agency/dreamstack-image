@@ -51,6 +51,14 @@ appear. Decoders are responsible for handing back `PixelData` with
 `gamma_state` and `working_space` populated according to the file's
 embedded profile (or a documented assumption when missing).
 
+Modules that read or write files through OpenCV use
+`dreamstack.raster._cv_files.read_image` / `write_image`, which swap to and
+from OpenCV's BGR(A) at the file boundary. OpenCV routines that assume BGR
+internally (for example `cv2.saliency`) and backends that read NumPy arrays
+as BGR (Ultralytics) get a BGR copy at the call site. The `ml` helpers
+`rgb_to_bgr` / `bgr_to_rgb` and `preprocess(..., color_mode="bgr")` exist for
+models trained on BGR input.
+
 ## Optional dependencies
 
 The base install only pulls lightweight scientific Python stacks.

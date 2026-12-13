@@ -60,11 +60,11 @@ def pattern_overlay(
     Example:
         >>> result = pattern_overlay(image, checkerboard, opacity=0.5)
     """
-    # Ensure BGRA
+    # Ensure RGBA
     if image.ndim == 2:
-        img = cv2.cvtColor(image, cv2.COLOR_GRAY2BGRA)
+        img = cv2.cvtColor(image, cv2.COLOR_GRAY2RGBA)
     elif image.shape[2] == 3:
-        img = cv2.cvtColor(image, cv2.COLOR_BGR2BGRA)
+        img = cv2.cvtColor(image, cv2.COLOR_RGB2RGBA)
     else:
         img = image.copy()
 
@@ -82,7 +82,7 @@ def pattern_overlay(
 
     # Ensure pattern is at least 3 channels
     if pat.ndim == 2:
-        pat = cv2.cvtColor(pat, cv2.COLOR_GRAY2BGR)
+        pat = cv2.cvtColor(pat, cv2.COLOR_GRAY2RGB)
     elif pat.shape[2] == 4:
         pat = pat[:, :, :3]
 

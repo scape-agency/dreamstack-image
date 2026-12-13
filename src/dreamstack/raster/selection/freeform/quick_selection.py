@@ -43,7 +43,7 @@ def quick_selection(
     and respects edges.
 
     Args:
-        image: Input image (BGR or BGRA).
+        image: Input image (RGB or RGBA).
         brush_points: Points where the brush was applied.
         brush_size: Size of the brush stroke.
         edge_aware: Respect edges when expanding selection.
@@ -62,9 +62,9 @@ def quick_selection(
     if not brush_points:
         return Selection(mask=np.zeros((h, w), dtype=np.uint8))
 
-    # Work with BGR
+    # Work with RGB
     if image.ndim == 2:
-        src = cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
+        src = cv2.cvtColor(image, cv2.COLOR_GRAY2RGB)
     elif image.shape[2] == 4:
         src = image[:, :, :3].copy()
     else:

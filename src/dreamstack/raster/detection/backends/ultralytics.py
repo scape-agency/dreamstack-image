@@ -132,7 +132,7 @@ class UltralyticsDetector(BaseDetector):
         Parameters
         ----------
         image : NDArray[np.uint8]
-            Input image (BGR format, HxWxC).
+            Input image (RGB or RGBA, HxWxC).
 
         Returns
         -------
@@ -145,8 +145,10 @@ class UltralyticsDetector(BaseDetector):
         h, w = image.shape[:2]
 
         # Run inference
+        # Ultralytics reads NumPy arrays as BGR (OpenCV order).
+        bgr = np.ascontiguousarray(image[:, :, 2::-1]) if image.ndim == 3 else image
         results = self._model.predict(
-            image,
+            bgr,
             conf=self.config.confidence_threshold,
             iou=self.config.iou_threshold,
             max_det=self.config.max_detections,

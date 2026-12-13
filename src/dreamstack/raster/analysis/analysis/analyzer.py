@@ -74,14 +74,14 @@ class ColorAnalyzer:
         Parameters
         ----------
         image : NDArray[np.uint8]
-            Input image in BGR format.
+            Input image in RGB format.
         num_clusters : int, optional
             Number of clusters for K-means. Default 1.
 
         Returns
         -------
         NDArray[np.int32]
-            Dominant color as BGR array.
+            Dominant color as RGB array.
         """
         return get_dominant_color(image, k=num_clusters)
 
@@ -95,7 +95,7 @@ class ColorAnalyzer:
         Parameters
         ----------
         image : NDArray[np.uint8]
-            Input image in BGR format.
+            Input image in RGB format.
         num_colors : int, optional
             Number of colors in the palette. Default 5.
 
@@ -115,12 +115,12 @@ class ColorAnalyzer:
         Parameters
         ----------
         image : NDArray[np.uint8]
-            Input image in BGR format.
+            Input image in RGB format.
 
         Returns
         -------
         NDArray[np.uint8]
-            Most common color as BGR array.
+            Most common color as RGB array.
         """
         return get_most_common_color(image)
 
@@ -135,7 +135,7 @@ class ColorAnalyzer:
         Parameters
         ----------
         image : NDArray[np.uint8]
-            Input image in BGR format.
+            Input image in RGB format.
         method : str, optional
             Detection method. Default "edge_dominant".
         edge_percent : float, optional
@@ -162,7 +162,7 @@ class ColorAnalyzer:
         Parameters
         ----------
         image : NDArray[np.uint8]
-            Input image in BGR format.
+            Input image in RGB format.
         **kwargs
             Arguments passed to adjust_background_color().
 
@@ -215,57 +215,25 @@ class ColorAnalyzer:
             return bg
 
     @staticmethod
-    def bgr_to_rgb(color: NDArray) -> tuple[int, int, int]:
-        """Convert BGR color to RGB tuple.
-
-        Parameters
-        ----------
-        color : NDArray
-            BGR color array.
-
-        Returns
-        -------
-        tuple[int, int, int]
-            RGB tuple.
-        """
-        return (int(color[2]), int(color[1]), int(color[0]))
-
-    @staticmethod
-    def rgb_to_bgr(r: int, g: int, b: int) -> NDArray[np.uint8]:
-        """Convert RGB values to BGR array.
-
-        Parameters
-        ----------
-        r, g, b : int
-            RGB values.
-
-        Returns
-        -------
-        NDArray[np.uint8]
-            BGR array.
-        """
-        return np.array([b, g, r], dtype=np.uint8)
-
-    @staticmethod
     def to_hex(color: NDArray) -> str:
-        """Convert BGR color to hex string.
+        """Convert RGB color to hex string.
 
         Parameters
         ----------
         color : NDArray
-            BGR color array.
+            RGB color array.
 
         Returns
         -------
         str
             Hex color string (e.g., "#FF0000").
         """
-        r, g, b = int(color[2]), int(color[1]), int(color[0])
+        r, g, b = int(color[0]), int(color[1]), int(color[2])
         return f"#{r:02X}{g:02X}{b:02X}"
 
     @staticmethod
     def from_hex(hex_color: str) -> NDArray[np.uint8]:
-        """Convert hex string to BGR array.
+        """Convert hex string to RGB array.
 
         Parameters
         ----------
@@ -275,10 +243,10 @@ class ColorAnalyzer:
         Returns
         -------
         NDArray[np.uint8]
-            BGR array.
+            RGB array.
         """
         hex_color = hex_color.lstrip("#")
         r = int(hex_color[0:2], 16)
         g = int(hex_color[2:4], 16)
         b = int(hex_color[4:6], 16)
-        return np.array([b, g, r], dtype=np.uint8)
+        return np.array([r, g, b], dtype=np.uint8)

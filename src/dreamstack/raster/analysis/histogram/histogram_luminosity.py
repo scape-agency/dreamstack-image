@@ -50,7 +50,7 @@ def histogram_luminosity(
     """
     if image.ndim == 3:
         # Convert to luminosity
-        b, g, r = image[:, :, 0], image[:, :, 1], image[:, :, 2]
+        r, g, b = image[:, :, 0], image[:, :, 1], image[:, :, 2]
         lum = (0.299 * r + 0.587 * g + 0.114 * b).astype(np.uint8)
     else:
         lum = image

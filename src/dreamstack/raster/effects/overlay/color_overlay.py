@@ -58,11 +58,11 @@ def color_overlay(
     Example:
         >>> result = color_overlay(image, (255, 0, 0), opacity=0.5)
     """
-    # Ensure BGRA
+    # Ensure RGBA
     if image.ndim == 2:
-        img = cv2.cvtColor(image, cv2.COLOR_GRAY2BGRA)
+        img = cv2.cvtColor(image, cv2.COLOR_GRAY2RGBA)
     elif image.shape[2] == 3:
-        img = cv2.cvtColor(image, cv2.COLOR_BGR2BGRA)
+        img = cv2.cvtColor(image, cv2.COLOR_RGB2RGBA)
     else:
         img = image.copy()
 

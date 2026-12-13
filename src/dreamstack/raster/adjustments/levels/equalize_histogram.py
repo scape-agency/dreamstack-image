@@ -51,9 +51,9 @@ def equalize_histogram(image: Image) -> Image:
     if data.ndim == 3:
         # Convert to LAB and equalize L channel
         if data.shape[2] >= 3:
-            lab = cv2.cvtColor(data[:, :, :3], cv2.COLOR_BGR2LAB)
+            lab = cv2.cvtColor(data[:, :, :3], cv2.COLOR_RGB2LAB)
             lab[:, :, 0] = cv2.equalizeHist(lab[:, :, 0])
-            result = cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
+            result = cv2.cvtColor(lab, cv2.COLOR_LAB2RGB)
 
             if data.shape[2] == 4:
                 result = np.dstack([result, data[:, :, 3]])

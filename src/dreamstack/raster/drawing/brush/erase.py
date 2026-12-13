@@ -62,11 +62,11 @@ def erase(
     Example:
         >>> result = erase(image, [(10, 10), (100, 100)], size=30)
     """
-    # Ensure BGRA
+    # Ensure RGBA
     if image.ndim == 2:
-        result = cv2.cvtColor(image, cv2.COLOR_GRAY2BGRA)
+        result = cv2.cvtColor(image, cv2.COLOR_GRAY2RGBA)
     elif image.shape[2] == 3:
-        result = cv2.cvtColor(image, cv2.COLOR_BGR2BGRA)
+        result = cv2.cvtColor(image, cv2.COLOR_RGB2RGBA)
     else:
         result = image.copy()
 

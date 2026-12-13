@@ -51,7 +51,7 @@ def remove_background(
     with transparent background.
 
     Args:
-        image: Input image as numpy array (BGR or RGB, 3 channels).
+        image: Input image as numpy array (RGB or RGBA; alpha is ignored).
         config: Optional RemovalConfig for detailed settings.
         model_name: Override model name (u2net, isnet-general-use, etc.).
         alpha_matting: Override alpha matting setting.
@@ -106,15 +106,8 @@ def remove_background(
     # pylint: disable=import-outside-toplevel
     from PIL import Image  # pylint: disable=import-outside-toplevel
 
-    if image.shape[2] == 3:
-        # Assume BGR from OpenCV, convert to RGB
-        import cv2  # pylint: disable=import-outside-toplevel
-
-        rgb_image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-    elif image.shape[2] == 4:
-        import cv2  # pylint: disable=import-outside-toplevel
-
-        rgb_image = cv2.cvtColor(image, cv2.COLOR_BGRA2RGBA)[:, :, :3]
+    if image.shape[2] in (3, 4):
+        rgb_image = np.ascontiguousarray(image[:, :, :3])
     else:
         raise ValueError(f"Expected 3 or 4 channels, got {image.shape[2]}")
 

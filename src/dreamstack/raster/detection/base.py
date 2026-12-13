@@ -86,7 +86,7 @@ class BaseDetector(ABC):
         Parameters
         ----------
         image : NDArray[np.uint8]
-            Input image (BGR or RGB, HxWxC).
+            Input image (RGB or RGBA, HxWxC).
 
         Returns
         -------

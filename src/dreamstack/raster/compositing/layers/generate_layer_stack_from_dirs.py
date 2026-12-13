@@ -19,6 +19,8 @@ from __future__ import annotations
 import itertools
 from pathlib import Path
 
+from dreamstack.raster._cv_files import read_image, write_image
+
 from .stack_layers import stack_layers
 
 
@@ -61,7 +63,6 @@ def generate_layer_stack_from_dirs(
         ... )
         >>> print(f"Generated {count} combinations")
     """
-    import cv2  # pylint: disable=import-outside-toplevel
 
     base_dir = Path(base_dir)
     output_dir = Path(output_dir)
@@ -76,7 +77,7 @@ def generate_layer_stack_from_dirs(
         for j in range(variants_per_layer):
             img_path = layer_dir / f"{j}.{image_format}"
             if img_path.exists():
-                img = cv2.imread(str(img_path), cv2.IMREAD_UNCHANGED)
+                img = read_image(img_path)
                 if img is not None:
                     variants.append(img)
 
@@ -91,7 +92,7 @@ def generate_layer_stack_from_dirs(
     for idx, combo in enumerate(itertools.product(*layers)):
         result = stack_layers(list(combo))
         output_path = output_dir / f"combined_{idx}.{image_format}"
-        cv2.imwrite(str(output_path), result)
+        write_image(output_path, result)
         count += 1
 
     return count

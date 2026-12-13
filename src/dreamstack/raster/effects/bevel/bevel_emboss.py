@@ -63,14 +63,14 @@ def bevel_emboss(
     if style is None:
         style = BevelStyle()
 
-    # Ensure BGRA
+    # Ensure RGBA
     if image.ndim == 2:
         img = cv2.cvtColor(
-            image, cv2.COLOR_GRAY2BGRA
+            image, cv2.COLOR_GRAY2RGBA
         )  # pylint: disable=no-member
     elif image.shape[2] == 3:
         img = cv2.cvtColor(
-            image, cv2.COLOR_BGR2BGRA
+            image, cv2.COLOR_RGB2RGBA
         )  # pylint: disable=no-member
     else:
         img = image.copy()

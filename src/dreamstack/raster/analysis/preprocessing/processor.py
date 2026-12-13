@@ -28,6 +28,7 @@ import cv2
 import numpy as np
 from numpy.typing import NDArray
 
+from dreamstack.raster._cv_files import read_image
 from dreamstack.raster.analysis.preprocessing.operations import (
     apply_clahe,
     binarize,
@@ -132,7 +133,7 @@ class ImagePreprocessor:
         Returns
         -------
         NDArray[np.uint8]
-            Loaded image in BGR format.
+            Loaded image in RGB format.
 
         Raises
         ------
@@ -145,7 +146,7 @@ class ImagePreprocessor:
         if not path.exists():
             raise FileNotFoundError(f"Image not found: {path}")
 
-        image = cv2.imread(str(path), cv2.IMREAD_COLOR)
+        image = read_image(path, cv2.IMREAD_COLOR)
         if image is None:
             raise ValueError(f"Failed to load image: {path}")
 
@@ -277,7 +278,7 @@ class ImagePreprocessor:
         Parameters
         ----------
         image : NDArray[np.uint8]
-            Input image in BGR format.
+            Input image in RGB format.
         return_all : bool, optional
             If True, return dict with all intermediate results.
             If False, return only the binary threshold. Default True.

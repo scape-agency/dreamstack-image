@@ -306,13 +306,9 @@ defines markers (`slow`, `ml`, `io_psd`, `io_exr`, `io_raw`,
 `io_heif`) for deselecting tests that need optional extras. The test suite
 covers colour conversion and the colour pipeline, channel operations, float
 handling in adjustments and compositing, drawing and layer-effect colours,
+the RGB(A) channel order across modules (pure red in, pure red out),
 optional-dependency errors, packaging metadata, and runs the examples in this
 README, `doc/` and `exa/`.
-
-Known issue: `effects.background` (`remove_background`,
-`replace_background`, `extract_alpha_mask`, …) still documents and expects
-BGR input, contrary to the RGBA convention in
-[`doc/conventions.md`](doc/conventions.md).
 
 `tox.ini` defines `py312`, `py313`, `lint` (`ruff check src/`), `typecheck`
 (`mypy src/`) and `format` (`black` / `isort --check-only`) environments. The

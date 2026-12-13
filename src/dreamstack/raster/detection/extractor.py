@@ -27,6 +27,7 @@ from typing import TYPE_CHECKING
 import cv2
 import numpy as np
 
+from dreamstack.raster._cv_files import read_image
 from dreamstack.raster.detection.config import DetectionConfig
 from dreamstack.raster.detection.factory import create_detector
 from dreamstack.raster.detection.result import (
@@ -54,7 +55,7 @@ class ExtractedDetection:
     Attributes
     ----------
     image : NDArray[np.uint8]
-        Extracted image (BGRA with alpha if mask available).
+        Extracted image (RGBA with alpha if mask available).
     detection : DetectionResult
         Original detection result.
     filename : str
@@ -100,7 +101,7 @@ class DetectionExtractor:
     >>> extractor = DetectionExtractor()
     >>> extractions = extractor.extract(image)
     >>> for ext in extractions:
-    ...     cv2.imwrite(ext.filename, ext.image)
+    ...     Image.from_numpy(ext.image).save(ext.filename)
     """
 
     def __init__(
@@ -133,7 +134,7 @@ class DetectionExtractor:
         Parameters
         ----------
         image : NDArray[np.uint8]
-            Input image (BGR).
+            Input image (RGB).
 
         Returns
         -------
@@ -152,7 +153,7 @@ class DetectionExtractor:
         Parameters
         ----------
         image : NDArray[np.uint8]
-            Input image (BGR).
+            Input image (RGB).
         source_path : Path | None
             Source path for naming context.
 
@@ -251,7 +252,7 @@ class DetectionExtractor:
         Parameters
         ----------
         region : NDArray[np.uint8]
-            Extracted region (BGR).
+            Extracted region (RGB).
         mask : NDArray[np.uint8]
             Segmentation mask for the detection.
         margin : int
@@ -260,7 +261,7 @@ class DetectionExtractor:
         Returns
         -------
         NDArray[np.uint8]
-            Region with alpha channel (BGRA).
+            Region with alpha channel (RGBA).
         """
         region_h, region_w = region.shape[:2]
         mask_h, mask_w = mask.shape[:2]
@@ -289,14 +290,14 @@ class DetectionExtractor:
                 src_y1:src_y2, src_x1:src_x2
             ]
 
-        # Convert BGR to BGRA
+        # Convert RGB to RGBA
         if len(region.shape) == 2:
-            region = cv2.cvtColor(region, cv2.COLOR_GRAY2BGR)  # type: ignore[assignment]
+            region = cv2.cvtColor(region, cv2.COLOR_GRAY2RGB)  # type: ignore[assignment]
 
-        bgra = cv2.cvtColor(region, cv2.COLOR_BGR2BGRA)
-        bgra[:, :, 3] = alpha
+        rgba = cv2.cvtColor(region, cv2.COLOR_RGB2RGBA)
+        rgba[:, :, 3] = alpha
 
-        return bgra
+        return rgba
 
     def extract_from_file(
         self,
@@ -319,7 +320,7 @@ class DetectionExtractor:
         if not path.exists():
             raise FileNotFoundError(f"Image not found: {path}")
 
-        image = cv2.imread(str(path))
+        image = read_image(path, cv2.IMREAD_COLOR)
         if image is None:
             raise ValueError(f"Failed to load image: {path}")
 

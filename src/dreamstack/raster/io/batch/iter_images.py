@@ -25,6 +25,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from dreamstack.raster._cv_files import read_image
 from dreamstack.raster.io.batch.find_images import find_images
 
 # =============================================================================
@@ -61,13 +62,12 @@ def iter_images(
         ...     processed = my_filter(image)
         ...     save_image(processed, f"out/{path.name}")
     """
-    import cv2  # pylint: disable=import-outside-toplevel
 
     images = find_images(source, extensions=extensions, recursive=recursive)
 
     for path in images:
         if load:
-            image = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
+            image = read_image(path)
             yield path, image
         else:
             yield path, None

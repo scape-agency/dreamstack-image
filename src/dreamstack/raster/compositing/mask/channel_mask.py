@@ -68,7 +68,7 @@ def channel_mask(
         if image.ndim == 2:
             mask = image
         else:
-            mask = image[:, :, 2]  # BGR order
+            mask = image[:, :, 0]
 
     elif channel == "green":
         if image.ndim == 2:
@@ -80,7 +80,7 @@ def channel_mask(
         if image.ndim == 2:
             mask = image
         else:
-            mask = image[:, :, 0]
+            mask = image[:, :, 2]
 
     elif channel == "alpha":
         if image.ndim > 2 and image.shape[2] == 4:
@@ -94,9 +94,9 @@ def channel_mask(
         else:
             rgb = image[:, :, :3].astype(np.float32)
             mask = (
-                0.299 * rgb[:, :, 2]
+                0.299 * rgb[:, :, 0]
                 + 0.587 * rgb[:, :, 1]
-                + 0.114 * rgb[:, :, 0]
+                + 0.114 * rgb[:, :, 2]
             )
             mask = mask.astype(np.uint8)
 
@@ -104,7 +104,7 @@ def channel_mask(
         if image.ndim == 2:
             mask = np.zeros((h, w), dtype=np.uint8)
         else:
-            hsv = cv2.cvtColor(image[:, :, :3], cv2.COLOR_BGR2HSV)
+            hsv = cv2.cvtColor(image[:, :, :3], cv2.COLOR_RGB2HSV)
             mask = hsv[:, :, 1]
 
     else:

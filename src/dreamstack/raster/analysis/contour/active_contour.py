@@ -270,7 +270,7 @@ def active_contour(
 
     # Convert to grayscale if needed
     if image.ndim == 3:
-        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+        gray = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)
     else:
         gray = image
 
@@ -318,7 +318,7 @@ def draw_contour(
     contour : NDArray
         Contour points (N, 2).
     color : tuple[int, int, int], optional
-        BGR color. Default is green.
+        RGB color. Default is green.
     thickness : int, optional
         Line thickness. Default is 2.
     closed : bool, optional
@@ -388,7 +388,7 @@ def extract_contour_region(
     mask = contour_to_mask(contour, image.shape[:2])
 
     if image.ndim == 3:
-        mask = cv2.cvtColor(mask, cv2.COLOR_GRAY2BGR)
+        mask = cv2.cvtColor(mask, cv2.COLOR_GRAY2RGB)
         if isinstance(background, int):
             background = (background, background, background)
 

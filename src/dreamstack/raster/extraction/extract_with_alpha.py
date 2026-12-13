@@ -39,7 +39,7 @@ def extract_with_alpha(
     Parameters
     ----------
     image : NDArray[np.uint8]
-        Source image in BGR format.
+        Source image in RGB format.
     contour : ContourInfo
         Contour information for the object.
     margin : int, optional
@@ -50,12 +50,12 @@ def extract_with_alpha(
     Returns
     -------
     NDArray[np.uint8] | None
-        BGRA image with transparent background, or None if extraction fails.
+        RGBA image with transparent background, or None if extraction fails.
 
     Examples
     --------
     >>> obj_rgba = extract_with_alpha(image, contour, feather=2)
-    >>> cv2.imwrite("object.png", obj_rgba)  # PNG supports alpha
+    >>> Image.from_numpy(obj_rgba).save("object.png")  # PNG keeps alpha
     """
     # Get bounding region
     x, y, w, h = contour.bounding_rect
@@ -79,8 +79,8 @@ def extract_with_alpha(
     if feather > 0:
         mask = cv2.GaussianBlur(mask, (feather * 2 + 1, feather * 2 + 1), 0)
 
-    # Create BGRA image
-    bgra = cv2.cvtColor(cutout, cv2.COLOR_BGR2BGRA)
-    bgra[:, :, 3] = mask
+    # Create RGBA image
+    rgba = cv2.cvtColor(cutout, cv2.COLOR_RGB2RGBA)
+    rgba[:, :, 3] = mask
 
-    return bgra
+    return rgba

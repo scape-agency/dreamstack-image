@@ -38,7 +38,8 @@ def normalize(
         - "minmax": Scale to [0, 1]
         - "standardize": Zero mean, unit variance
         - "imagenet": ImageNet normalization (RGB)
-        - "caffe": Caffe BGR mean subtraction
+        - "caffe": Caffe mean subtraction; expects BGR input
+          (``preprocess(..., color_mode="bgr")``)
         - "torch": PyTorch normalization
         - "tensorflow": Scale to [-1, 1]
 

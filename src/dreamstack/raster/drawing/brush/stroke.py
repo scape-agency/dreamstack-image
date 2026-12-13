@@ -66,13 +66,13 @@ def stroke(
     if color is not None:
         brush.color = color
 
-    # Ensure BGRA
+    # Ensure RGBA
     import cv2  # pylint: disable=import-outside-toplevel
 
     if image.ndim == 2:
-        result = cv2.cvtColor(image, cv2.COLOR_GRAY2BGRA)
+        result = cv2.cvtColor(image, cv2.COLOR_GRAY2RGBA)
     elif image.shape[2] == 3:
-        result = cv2.cvtColor(image, cv2.COLOR_BGR2BGRA)
+        result = cv2.cvtColor(image, cv2.COLOR_RGB2RGBA)
     else:
         result = image.copy()
 
@@ -168,16 +168,8 @@ def _apply_dab(
     # Apply color with opacity
     opacity = brush.opacity * tip_region[:, :, np.newaxis]
 
-    # Convert color to BGR order (OpenCV)
-    brush_color = np.array(
-        [
-            brush.color[2],  # B
-            brush.color[1],  # G
-            brush.color[0],  # R
-            brush.color[3],  # A
-        ],
-        dtype=np.float32,
-    )
+    # Images and brush colours are both RGBA.
+    brush_color = np.array(brush.color[:4], dtype=np.float32)
 
     # Blend
     blended = img_region * (1 - opacity) + brush_color * opacity

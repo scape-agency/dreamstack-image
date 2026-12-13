@@ -43,8 +43,8 @@ def color_range(
     with adjustable fuzziness.
 
     Args:
-        image: Input image (BGR).
-        target_color: Target color as BGR tuple.
+        image: Input image (RGB or RGBA).
+        target_color: Target color as RGB tuple.
         fuzziness: Color tolerance (0-128, higher = more selected).
         color_space: Color space for comparison ("hsv", "lab", "rgb").
         invert: If True, invert the selection.
@@ -54,19 +54,20 @@ def color_range(
 
     Example:
         >>> # Select red tones
-        >>> sel = color_range(image, (0, 0, 255), fuzziness=60)
+        >>> sel = color_range(image, (255, 0, 0), fuzziness=60)
         >>> # Select sky blue
-        >>> sel = color_range(image, (255, 200, 100), fuzziness=50)
+        >>> sel = color_range(image, (100, 200, 255), fuzziness=50)
     """
     # Convert to appropriate color space
     if color_space.lower() == "hsv":
-        converted = cv2.cvtColor(image[:, :, :3], cv2.COLOR_BGR2HSV)
+        converted = cv2.cvtColor(image[:, :, :3], cv2.COLOR_RGB2HSV)
         target = cv2.cvtColor(
-            np.array([[target_color]], dtype=np.uint8), cv2.COLOR_BGR2HSV
+            np.array([[target_color]], dtype=np.uint8), cv2.COLOR_RGB2HSV
         )[0, 0]
 
-        # HSV requires special handling for hue wraparound
-        h, s, v = target
+        # HSV requires special handling for hue wraparound. Python ints:
+        # NumPy 2 keeps uint8 arithmetic in uint8, so h - h_range would wrap.
+        h, s, v = (int(c) for c in target)
 
         # Scaled fuzziness for each channel
         h_range = fuzziness // 2  # Hue is 0-179
@@ -103,9 +104,9 @@ def color_range(
             mask = cv2.bitwise_or(mask, mask2)
 
     elif color_space.lower() == "lab":
-        converted = cv2.cvtColor(image[:, :, :3], cv2.COLOR_BGR2LAB)
+        converted = cv2.cvtColor(image[:, :, :3], cv2.COLOR_RGB2LAB)
         target = cv2.cvtColor(
-            np.array([[target_color]], dtype=np.uint8), cv2.COLOR_BGR2LAB
+            np.array([[target_color]], dtype=np.uint8), cv2.COLOR_RGB2LAB
         )[0, 0]
 
         lower = np.maximum(0, target.astype(np.int16) - fuzziness).astype(
@@ -117,7 +118,7 @@ def color_range(
 
         mask = cv2.inRange(converted, lower, upper)
 
-    else:  # RGB/BGR
+    else:  # RGB
         target = np.array(target_color, dtype=np.int16)
         lower = np.maximum(0, target - fuzziness).astype(np.uint8)
         upper = np.minimum(255, target + fuzziness).astype(np.uint8)

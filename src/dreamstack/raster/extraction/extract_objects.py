@@ -51,7 +51,7 @@ def extract_objects(
     Parameters
     ----------
     image : NDArray[np.uint8]
-        Source image in BGR format.
+        Source image in RGB format.
     binary_mask : NDArray[np.uint8] | None, optional
         Pre-computed binary mask. If None, creates one using
         default preprocessing.
@@ -74,7 +74,7 @@ def extract_objects(
     --------
     >>> extractions = extract_objects(image)
     >>> for obj_image, contour in extractions:
-    ...     cv2.imwrite(f"object_{contour.area:.0f}.png", obj_image)
+    ...     Image.from_numpy(obj_image).save(f"object_{contour.area:.0f}.png")
     """
     # Get or create binary mask
     if binary_mask is None:

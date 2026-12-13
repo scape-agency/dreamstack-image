@@ -179,13 +179,12 @@ class DepthEstimator:
         """Estimate depth from a single image.
 
         Args:
-            image: Input image (BGR or RGB, 3 channels).
+            image: Input image (RGB or RGBA; alpha is dropped).
 
         Returns:
             DepthResult with depth map and metadata.
         """
         # pylint: disable=import-outside-toplevel
-        import cv2
 
         # pylint: disable=import-outside-toplevel
         from PIL import Image
@@ -193,10 +192,7 @@ class DepthEstimator:
         self._load_model()
 
         # Convert to PIL
-        if image.ndim == 3 and image.shape[2] == 3:
-            rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-        else:
-            rgb = image
+        rgb = np.ascontiguousarray(image[:, :, :3]) if image.ndim == 3 else image
 
         pil_image = Image.fromarray(rgb)
 

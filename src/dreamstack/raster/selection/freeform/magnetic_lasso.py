@@ -44,7 +44,7 @@ def magnetic_lasso(
     to trace complex boundaries.
 
     Args:
-        image: Input image (BGR or BGRA).
+        image: Input image (RGB or RGBA).
         seed_points: Initial guide points (sparse).
         edge_sensitivity: Edge detection sensitivity (0.0-1.0).
         frequency: Point frequency along path.
@@ -69,7 +69,7 @@ def magnetic_lasso(
     if image.ndim == 2:
         gray = image
     else:
-        gray = cv2.cvtColor(image[:, :, :3], cv2.COLOR_BGR2GRAY)
+        gray = cv2.cvtColor(image[:, :, :3], cv2.COLOR_RGB2GRAY)
 
     # Compute edge map
     edge_thresh = int((1.0 - edge_sensitivity) * 100)

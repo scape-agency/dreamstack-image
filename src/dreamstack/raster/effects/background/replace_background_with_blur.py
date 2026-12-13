@@ -45,7 +45,7 @@ def replace_background_with_blur(
     keeping the foreground sharp.
 
     Args:
-        image: Original image (BGR, 3 channels).
+        image: Original image (RGB, 3 channels).
         rgba_or_mask: Either RGBA image or grayscale mask.
         blur_radius: Gaussian blur radius (must be odd).
 

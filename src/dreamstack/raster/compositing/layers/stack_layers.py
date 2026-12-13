@@ -63,7 +63,7 @@ def stack_layers(
     if base.ndim == 2:
         base = cv2.cvtColor(base, cv2.COLOR_GRAY2RGBA)
     elif base.shape[2] == 3:
-        base = cv2.cvtColor(base, cv2.COLOR_BGR2BGRA)
+        base = cv2.cvtColor(base, cv2.COLOR_RGB2RGBA)
 
     base = base.astype(np.float32)
     h, w = base.shape[:2]
@@ -76,7 +76,7 @@ def stack_layers(
         if overlay.ndim == 2:
             overlay = cv2.cvtColor(overlay, cv2.COLOR_GRAY2RGBA)
         elif overlay.shape[2] == 3:
-            overlay = cv2.cvtColor(overlay, cv2.COLOR_BGR2BGRA)
+            overlay = cv2.cvtColor(overlay, cv2.COLOR_RGB2RGBA)
 
         # Resize if needed
         if resize_to_base and overlay.shape[:2] != (h, w):

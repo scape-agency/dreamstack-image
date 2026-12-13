@@ -45,25 +45,25 @@ def apply_mask(
     The mask controls transparency: white = opaque, black = transparent.
 
     Args:
-        image: Input image (BGR or BGRA).
+        image: Input image (RGB or RGBA).
         mask: Grayscale mask image.
         invert: If True, invert the mask before applying.
 
     Returns:
-        Image with mask applied as alpha channel (BGRA).
+        Image with mask applied as alpha channel (RGBA).
 
     Example:
         >>> masked = apply_mask(image, gradient_mask)
         >>> inverted = apply_mask(image, mask, invert=True)
     """
-    # Ensure BGRA output
+    # Ensure RGBA output
     if image.ndim == 2:
         result = np.asarray(
-            cv2.cvtColor(image, cv2.COLOR_GRAY2BGRA), dtype=np.uint8
+            cv2.cvtColor(image, cv2.COLOR_GRAY2RGBA), dtype=np.uint8
         )
     elif image.shape[2] == 3:
         result = np.asarray(
-            cv2.cvtColor(image, cv2.COLOR_BGR2BGRA), dtype=np.uint8
+            cv2.cvtColor(image, cv2.COLOR_RGB2RGBA), dtype=np.uint8
         )
     else:
         result = np.asarray(image.copy(), dtype=np.uint8)
@@ -78,7 +78,7 @@ def apply_mask(
     # Ensure mask is grayscale
     if mask.ndim > 2:
         mask = np.asarray(
-            cv2.cvtColor(mask, cv2.COLOR_BGR2GRAY), dtype=np.uint8
+            cv2.cvtColor(mask, cv2.COLOR_RGB2GRAY), dtype=np.uint8
         )
 
     # Invert if requested

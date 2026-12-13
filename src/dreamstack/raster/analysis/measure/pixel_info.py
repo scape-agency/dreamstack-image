@@ -39,7 +39,7 @@ def pixel_info(
     Parameters
     ----------
     image : NDArray[np.uint8]
-        Input image (BGR).
+        Input image (RGB).
     x : int
         X coordinate.
     y : int
@@ -50,12 +50,11 @@ def pixel_info(
     PixelInfo
         Detailed pixel information.
     """
-    bgr = sample_color(image, x, y)
-    rgb = (bgr[2], bgr[1], bgr[0])
+    rgb = sample_color(image, x, y)
 
     # Convert to HSV
-    pixel = np.array([[bgr]], dtype=np.uint8)
-    hsv_pixel = cv2.cvtColor(pixel, cv2.COLOR_BGR2HSV)
+    pixel = np.array([[rgb]], dtype=np.uint8)
+    hsv_pixel = cv2.cvtColor(pixel, cv2.COLOR_RGB2HSV)
     hsv_px = hsv_pixel[0, 0]
     hsv: tuple[int, int, int] = (
         int(hsv_px[0]),
@@ -64,7 +63,7 @@ def pixel_info(
     )
 
     # Convert to LAB
-    lab_pixel = cv2.cvtColor(pixel, cv2.COLOR_BGR2LAB)
+    lab_pixel = cv2.cvtColor(pixel, cv2.COLOR_RGB2LAB)
     lab_px = lab_pixel[0, 0]
     lab: tuple[int, int, int] = (
         int(lab_px[0]),
