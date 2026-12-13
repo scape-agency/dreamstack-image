@@ -44,7 +44,7 @@ documentation = "https://github.com/scape-agency/dreamstack-raster/doc"
 
 [tool.poetry]
 package-mode = true
-packages = [{ include = "dreamstack", from = "src" }]
+packages = [{ include = "dreamstack/raster", from = "src" }]
 
 
 # =============================================================================
