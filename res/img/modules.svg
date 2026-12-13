@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="650" viewBox="0 0 1280 650" role="img" aria-label="dreamstack.raster: 14 subpackages">
+  <title>dreamstack.raster: 14 subpackages</title>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#6C6C88"/></marker></defs>
+  <rect width="1280" height="650" rx="24" fill="#07070D"/>
+  <text x="32.0" y="52.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="700" fill="#F1F1F8" text-anchor="start">dreamstack.raster</text>
+  <text x="32.0" y="78.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#A9A9C2" text-anchor="start">14 subpackages · 543 modules · 55,543 lines, counted from src/ — the bar is each subpackage's share of the largest.</text>
+  <rect x="32.0" y="104.0" width="293.5" height="118.0" rx="14" fill="#12121E" stroke="#26263A" stroke-width="1.5"/>
+  <text x="50.0" y="136.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#F1F1F8" text-anchor="start">core</text>
+  <text x="307.5" y="136.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6C6C88" text-anchor="end">41 · 6,836</text>
+  <text x="50.0" y="162.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">bounds · canvas · channel · document ·</text>
+  <text x="50.0" y="180.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">history · image · layer · pixel</text>
+  <rect x="50.0" y="200.0" width="257.5" height="6" rx="3" fill="#26263A"/>
+  <rect x="50.0" y="200.0" width="257.5" height="6" rx="3" fill="#F472B6"/>
+  <rect x="339.5" y="104.0" width="293.5" height="118.0" rx="14" fill="#12121E" stroke="#26263A" stroke-width="1.5"/>
+  <text x="357.5" y="136.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#F1F1F8" text-anchor="start">analysis</text>
+  <text x="615.0" y="136.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6C6C88" text-anchor="end">48 · 6,623</text>
+  <text x="357.5" y="162.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">analysis · contour · depth · face ·</text>
+  <text x="357.5" y="180.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">histogram · matching …</text>
+  <rect x="357.5" y="200.0" width="257.5" height="6" rx="3" fill="#26263A"/>
+  <rect x="357.5" y="200.0" width="249.5" height="6" rx="3" fill="#F472B6"/>
+  <rect x="647.0" y="104.0" width="293.5" height="118.0" rx="14" fill="#12121E" stroke="#26263A" stroke-width="1.5"/>
+  <text x="665.0" y="136.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#F1F1F8" text-anchor="start">io</text>
+  <text x="922.5" y="136.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6C6C88" text-anchor="end">79 · 6,099</text>
+  <text x="665.0" y="162.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">batch · compress · encoding · exr ·</text>
+  <text x="665.0" y="180.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">formats · loader · metadata · psd …</text>
+  <rect x="665.0" y="200.0" width="257.5" height="6" rx="3" fill="#26263A"/>
+  <rect x="665.0" y="200.0" width="229.7" height="6" rx="3" fill="#F472B6"/>
+  <rect x="954.5" y="104.0" width="293.5" height="118.0" rx="14" fill="#12121E" stroke="#26263A" stroke-width="1.5"/>
+  <text x="972.5" y="136.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#F1F1F8" text-anchor="start">filters</text>
+  <text x="1230.0" y="136.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6C6C88" text-anchor="end">64 · 5,755</text>
+  <text x="972.5" y="162.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">artistic · blur · distort · edge · noise ·</text>
+  <text x="972.5" y="180.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">sharpen · stylize</text>
+  <rect x="972.5" y="200.0" width="257.5" height="6" rx="3" fill="#26263A"/>
+  <rect x="972.5" y="200.0" width="216.8" height="6" rx="3" fill="#F472B6"/>
+  <rect x="32.0" y="236.0" width="293.5" height="118.0" rx="14" fill="#12121E" stroke="#26263A" stroke-width="1.5"/>
+  <text x="50.0" y="268.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#F1F1F8" text-anchor="start">adjustments</text>
+  <text x="307.5" y="268.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6C6C88" text-anchor="end">53 · 4,949</text>
+  <text x="50.0" y="294.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">basic · black_white · color_balance ·</text>
+  <text x="50.0" y="312.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">curves · levels · tone</text>
+  <rect x="50.0" y="332.0" width="257.5" height="6" rx="3" fill="#26263A"/>
+  <rect x="50.0" y="332.0" width="186.4" height="6" rx="3" fill="#F472B6"/>
+  <rect x="339.5" y="236.0" width="293.5" height="118.0" rx="14" fill="#12121E" stroke="#26263A" stroke-width="1.5"/>
+  <text x="357.5" y="268.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#F1F1F8" text-anchor="start">color</text>
+  <text x="615.0" y="268.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6C6C88" text-anchor="end">53 · 4,751</text>
+  <text x="357.5" y="294.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">bridge · convert · palette · pipeline ·</text>
+  <text x="357.5" y="312.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">profiles · spaces</text>
+  <rect x="357.5" y="332.0" width="257.5" height="6" rx="3" fill="#26263A"/>
+  <rect x="357.5" y="332.0" width="179.0" height="6" rx="3" fill="#F472B6"/>
+  <rect x="647.0" y="236.0" width="293.5" height="118.0" rx="14" fill="#12121E" stroke="#26263A" stroke-width="1.5"/>
+  <text x="665.0" y="268.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#F1F1F8" text-anchor="start">drawing</text>
+  <text x="922.5" y="268.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6C6C88" text-anchor="end">26 · 3,111</text>
+  <text x="665.0" y="294.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">brush · gradient · patterns · shapes · text</text>
+  <rect x="665.0" y="332.0" width="257.5" height="6" rx="3" fill="#26263A"/>
+  <rect x="665.0" y="332.0" width="117.2" height="6" rx="3" fill="#F472B6"/>
+  <rect x="954.5" y="236.0" width="293.5" height="118.0" rx="14" fill="#12121E" stroke="#26263A" stroke-width="1.5"/>
+  <text x="972.5" y="268.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#F1F1F8" text-anchor="start">compositing</text>
+  <text x="1230.0" y="268.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6C6C88" text-anchor="end">31 · 3,003</text>
+  <text x="972.5" y="294.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">alpha · blend · layers · mask · merge</text>
+  <rect x="972.5" y="332.0" width="257.5" height="6" rx="3" fill="#26263A"/>
+  <rect x="972.5" y="332.0" width="113.1" height="6" rx="3" fill="#F472B6"/>
+  <rect x="32.0" y="368.0" width="293.5" height="118.0" rx="14" fill="#12121E" stroke="#26263A" stroke-width="1.5"/>
+  <text x="50.0" y="400.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#F1F1F8" text-anchor="start">transform</text>
+  <text x="307.5" y="400.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6C6C88" text-anchor="end">41 · 2,930</text>
+  <text x="50.0" y="426.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">resize · rotate · translate · upscale</text>
+  <rect x="50.0" y="464.0" width="257.5" height="6" rx="3" fill="#26263A"/>
+  <rect x="50.0" y="464.0" width="110.4" height="6" rx="3" fill="#F472B6"/>
+  <rect x="339.5" y="368.0" width="293.5" height="118.0" rx="14" fill="#12121E" stroke="#26263A" stroke-width="1.5"/>
+  <text x="357.5" y="400.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#F1F1F8" text-anchor="start">detection</text>
+  <text x="615.0" y="400.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6C6C88" text-anchor="end">12 · 2,784</text>
+  <text x="357.5" y="426.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">backends</text>
+  <rect x="357.5" y="464.0" width="257.5" height="6" rx="3" fill="#26263A"/>
+  <rect x="357.5" y="464.0" width="104.9" height="6" rx="3" fill="#F472B6"/>
+  <rect x="647.0" y="368.0" width="293.5" height="118.0" rx="14" fill="#12121E" stroke="#26263A" stroke-width="1.5"/>
+  <text x="665.0" y="400.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#F1F1F8" text-anchor="start">effects</text>
+  <text x="922.5" y="400.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6C6C88" text-anchor="end">29 · 2,601</text>
+  <text x="665.0" y="426.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">background · bevel · glow · overlay ·</text>
+  <text x="665.0" y="444.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">shadow</text>
+  <rect x="665.0" y="464.0" width="257.5" height="6" rx="3" fill="#26263A"/>
+  <rect x="665.0" y="464.0" width="98.0" height="6" rx="3" fill="#F472B6"/>
+  <rect x="954.5" y="368.0" width="293.5" height="118.0" rx="14" fill="#12121E" stroke="#26263A" stroke-width="1.5"/>
+  <text x="972.5" y="400.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#F1F1F8" text-anchor="start">selection</text>
+  <text x="1230.0" y="400.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6C6C88" text-anchor="end">29 · 2,303</text>
+  <text x="972.5" y="426.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">color · freeform · operations · shapes</text>
+  <rect x="972.5" y="464.0" width="257.5" height="6" rx="3" fill="#26263A"/>
+  <rect x="972.5" y="464.0" width="86.7" height="6" rx="3" fill="#F472B6"/>
+  <rect x="32.0" y="500.0" width="293.5" height="118.0" rx="14" fill="#12121E" stroke="#26263A" stroke-width="1.5"/>
+  <text x="50.0" y="532.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#F1F1F8" text-anchor="start">extraction</text>
+  <text x="307.5" y="532.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6C6C88" text-anchor="end">13 · 2,256</text>
+  <text x="50.0" y="558.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">pipeline</text>
+  <rect x="50.0" y="596.0" width="257.5" height="6" rx="3" fill="#26263A"/>
+  <rect x="50.0" y="596.0" width="85.0" height="6" rx="3" fill="#F472B6"/>
+  <rect x="339.5" y="500.0" width="293.5" height="118.0" rx="14" fill="#12121E" stroke="#26263A" stroke-width="1.5"/>
+  <text x="357.5" y="532.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#F1F1F8" text-anchor="start">ml</text>
+  <text x="615.0" y="532.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#6C6C88" text-anchor="end">20 · 1,143</text>
+  <text x="357.5" y="558.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#A9A9C2" text-anchor="start">models</text>
+  <rect x="357.5" y="596.0" width="257.5" height="6" rx="3" fill="#26263A"/>
+  <rect x="357.5" y="596.0" width="43.1" height="6" rx="3" fill="#F472B6"/>
+</svg>
