@@ -50,9 +50,9 @@ from dreamstack.raster.adjustments.clamp import (
     auto_gamma,
     clamp,
     clamp_normalized,
+    gamma_rgb,
 )
 from dreamstack.raster.adjustments.clamp import gamma as gamma_per_channel
-from dreamstack.raster.adjustments.clamp import gamma_rgb
 from dreamstack.raster.adjustments.color_balance import (
     color_balance,
     hue_saturation,

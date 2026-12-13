@@ -39,7 +39,7 @@ if TYPE_CHECKING:
 Interpolation = Literal["nearest", "linear", "cubic", "lanczos", "area"]
 
 
-class ResizeMethod(str, Enum):
+class ResizeMethod(str, Enum):  # noqa: UP042 - StrEnum would change str(member)
     """Resize fitting method.
 
     Attributes:
