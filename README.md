@@ -249,6 +249,11 @@ out = blend(base, tiles, BlendMode.MULTIPLY, opacity=0.5)
 lab = rgb_to_oklab(out[..., :3] / 255.0)             # (128, 256, 3) float
 ```
 
+A runnable example lives in [`exa/`](exa/): `poster.py` draws gradients,
+patterns, filled shapes with a drop shadow and text, runs the `Image`
+filter pipeline, measures the result and saves it — no input files or
+optional extras needed (`python exa/poster.py`).
+
 ## Package structure
 
 ![dreamstack.raster: subpackages with their module and line counts](res/img/modules.svg)
@@ -287,8 +292,15 @@ JUnit/coverage reports to `tst/reports/` (git-ignored); colour-science is the
 reference implementation for the colour-conversion golden tests. It also
 defines markers (`slow`, `ml`, `io_psd`, `io_exr`, `io_raw`,
 `io_heif`) for deselecting tests that need optional extras. The test suite
-currently covers colour conversion and the colour pipeline, channel
-operations, and float handling in adjustments and compositing.
+covers colour conversion and the colour pipeline, channel operations, float
+handling in adjustments and compositing, drawing and layer-effect colours,
+optional-dependency errors, packaging metadata, and runs the examples in this
+README, `doc/` and `exa/`.
+
+Known issue: `effects.background` (`remove_background`,
+`replace_background`, `extract_alpha_mask`, …) still documents and expects
+BGR input, contrary to the RGBA convention in
+[`doc/conventions.md`](doc/conventions.md).
 
 `tox.ini` defines `py312`, `py313`, `lint` (`ruff check src/`), `typecheck`
 (`mypy src/`) and `format` (`black` / `isort --check-only`) environments. The
