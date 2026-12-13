@@ -79,8 +79,9 @@ def fill_color(
 
     has_alpha = result.shape[2] == 4
     if has_alpha:
-        bgr = result[:, :, :3]
-        alpha = result[:, :, 3]
+        # cv2.floodFill needs a contiguous array, not a channel view.
+        bgr = np.ascontiguousarray(result[:, :, :3])
+        alpha = result[:, :, 3].copy()
     else:
         bgr = result
         alpha = None
@@ -88,13 +89,9 @@ def fill_color(
     # Create mask (must be 2 pixels larger)
     mask = np.zeros((h + 2, w + 2), dtype=np.uint8)
 
-    # Convert color to BGR
-    if len(color) == 4:
-        fill_bgr = (color[2], color[1], color[0])
-        fill_alpha = color[3]
-    else:
-        fill_bgr = (color[2], color[1], color[0])
-        fill_alpha = 255
+    # Arrays are RGB(A) (doc/conventions.md); keep that channel order.
+    fill_bgr = tuple(int(c) for c in color[:3])
+    fill_alpha = int(color[3]) if len(color) == 4 else 255
 
     if contiguous:
         # Standard flood fill
@@ -103,6 +100,8 @@ def fill_color(
         flags = 4 | (255 << 8)
 
         cv2.floodFill(bgr, mask, (x, y), fill_bgr, lo_diff, hi_diff, flags)
+        if alpha is not None:
+            alpha[mask[1:-1, 1:-1] == 255] = fill_alpha
     else:
         # Select all similar colors
         target_color = bgr[y, x].astype(np.int32)
@@ -117,7 +116,7 @@ def fill_color(
     # Recombine with alpha
     if has_alpha:
         result[:, :, :3] = bgr
-        if alpha is not None and not contiguous:
+        if alpha is not None:
             result[:, :, 3] = alpha
     else:
         result = bgr

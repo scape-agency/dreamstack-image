@@ -26,6 +26,8 @@ from typing import TYPE_CHECKING
 import cv2
 import numpy as np
 
+from dreamstack.raster.drawing._cv_color import cv_color
+
 # =============================================================================
 # Type Checking Imports
 # =============================================================================
@@ -69,17 +71,14 @@ def rectangle(
     """
     result = image.copy()
 
-    # Convert color to BGR
-    if len(color) == 4:
-        bgr_color = (color[2], color[1], color[0])
-    else:
-        bgr_color = (color[2], color[1], color[0])
+    # Arrays are RGB(A) (doc/conventions.md); keep that channel order.
+    draw_color = cv_color(color, result)
 
     pt1 = (x, y)
     pt2 = (x + width, y + height)
 
     thick = -1 if filled else thickness
 
-    cv2.rectangle(result, pt1, pt2, bgr_color, thick)
+    cv2.rectangle(result, pt1, pt2, draw_color, thick)
 
     return result

@@ -26,6 +26,8 @@ from typing import TYPE_CHECKING
 import cv2
 import numpy as np
 
+from dreamstack.raster.drawing._cv_color import cv_color
+
 # =============================================================================
 # Type Checking Imports
 # =============================================================================
@@ -71,11 +73,8 @@ def rounded_rect(
     # Clamp radius
     radius = min(radius, width // 2, height // 2)
 
-    # Convert color to BGR
-    if len(color) == 4:
-        bgr_color = (color[2], color[1], color[0])
-    else:
-        bgr_color = (color[2], color[1], color[0])
+    # Arrays are RGB(A) (doc/conventions.md); keep that channel order.
+    draw_color = cv_color(color, result)
 
     x1, y1 = x, y
     x2, y2 = x + width, y + height
@@ -84,10 +83,10 @@ def rounded_rect(
 
     # Draw rectangles (body)
     cv2.rectangle(
-        result, (x1 + radius, y1), (x2 - radius, y2), bgr_color, thick
+        result, (x1 + radius, y1), (x2 - radius, y2), draw_color, thick
     )
     cv2.rectangle(
-        result, (x1, y1 + radius), (x2, y2 - radius), bgr_color, thick
+        result, (x1, y1 + radius), (x2, y2 - radius), draw_color, thick
     )
 
     # Draw corner circles
@@ -95,7 +94,7 @@ def rounded_rect(
         result,
         (x1 + radius, y1 + radius),
         radius,
-        bgr_color,
+        draw_color,
         thick,
         cv2.LINE_AA,
     )
@@ -103,7 +102,7 @@ def rounded_rect(
         result,
         (x2 - radius, y1 + radius),
         radius,
-        bgr_color,
+        draw_color,
         thick,
         cv2.LINE_AA,
     )
@@ -111,7 +110,7 @@ def rounded_rect(
         result,
         (x1 + radius, y2 - radius),
         radius,
-        bgr_color,
+        draw_color,
         thick,
         cv2.LINE_AA,
     )
@@ -119,7 +118,7 @@ def rounded_rect(
         result,
         (x2 - radius, y2 - radius),
         radius,
-        bgr_color,
+        draw_color,
         thick,
         cv2.LINE_AA,
     )

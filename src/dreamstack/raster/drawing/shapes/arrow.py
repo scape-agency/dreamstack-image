@@ -26,6 +26,8 @@ from typing import TYPE_CHECKING
 import cv2
 import numpy as np
 
+from dreamstack.raster.drawing._cv_color import cv_color
+
 # =============================================================================
 # Type Checking Imports
 # =============================================================================
@@ -64,11 +66,8 @@ def arrow(
     """
     result = image.copy()
 
-    # Convert color to BGR
-    if len(color) == 4:
-        bgr_color = (color[2], color[1], color[0])
-    else:
-        bgr_color = (color[2], color[1], color[0])
+    # Arrays are RGB(A) (doc/conventions.md); keep that channel order.
+    draw_color = cv_color(color, result)
 
     line_type = cv2.LINE_AA if anti_alias else cv2.LINE_8
 
@@ -76,7 +75,7 @@ def arrow(
         result,
         start,
         end,
-        bgr_color,
+        draw_color,
         thickness,
         line_type,
         tipLength=tip_length,

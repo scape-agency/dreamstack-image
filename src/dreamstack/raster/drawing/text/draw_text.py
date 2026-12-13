@@ -26,6 +26,8 @@ from typing import TYPE_CHECKING
 import cv2
 import numpy as np
 
+from dreamstack.raster.drawing._cv_color import cv_color
+
 # =============================================================================
 # Type Checking Imports
 # =============================================================================
@@ -79,8 +81,8 @@ def draw_text(
     # Map font weight to OpenCV font
     font = _get_cv2_font(style.font_weight)
 
-    # Convert color to BGR
-    bgr_color = (style.color[2], style.color[1], style.color[0])
+    # Arrays are RGB(A) (doc/conventions.md); keep that channel order.
+    draw_color = cv_color(style.color, result)
 
     # Handle multi-line text
     lines = text.split("\n")
@@ -98,16 +100,12 @@ def draw_text(
         bg_w = bounds[0] + 2 * pad
         bg_h = bounds[1] * len(lines) + 2 * pad
 
-        bg_bgr = (
-            style.background_color[2],
-            style.background_color[1],
-            style.background_color[0],
-        )
+        bg_color = cv_color(style.background_color, result)
         cv2.rectangle(
             result,
             (bg_x, bg_y),
             (bg_x + bg_w, bg_y + bg_h),
-            bg_bgr,
+            bg_color,
             -1,
         )
 
@@ -120,7 +118,7 @@ def draw_text(
             (x, line_y),
             font,
             style.font_scale,
-            bgr_color,
+            draw_color,
             style.thickness,
             cv2.LINE_AA,
         )

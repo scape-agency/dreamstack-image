@@ -26,6 +26,8 @@ from typing import TYPE_CHECKING
 import cv2
 import numpy as np
 
+from dreamstack.raster.drawing._cv_color import cv_color
+
 # =============================================================================
 # Type Checking Imports
 # =============================================================================
@@ -89,18 +91,15 @@ def star(
         iy = cy + int(inner_radius * np.sin(inner_angle))
         vertices.append((ix, iy))
 
-    # Convert color to BGR
-    if len(color) == 4:
-        bgr_color = (color[2], color[1], color[0])
-    else:
-        bgr_color = (color[2], color[1], color[0])
+    # Arrays are RGB(A) (doc/conventions.md); keep that channel order.
+    draw_color = cv_color(color, result)
 
     pts = np.array(vertices, dtype=np.int32).reshape((-1, 1, 2))
     line_type = cv2.LINE_AA if anti_alias else cv2.LINE_8
 
     if filled:
-        cv2.fillPoly(result, [pts], bgr_color, line_type)
+        cv2.fillPoly(result, [pts], draw_color, line_type)
     else:
-        cv2.polylines(result, [pts], True, bgr_color, thickness, line_type)
+        cv2.polylines(result, [pts], True, draw_color, thickness, line_type)
 
     return result
