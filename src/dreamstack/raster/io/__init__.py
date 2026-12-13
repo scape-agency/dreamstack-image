@@ -55,7 +55,7 @@ from dreamstack.raster.io.formats import (
     get_supported_formats,
     get_write_formats,
 )
-from dreamstack.raster.io.loader import load_image
+from dreamstack.raster.io.loader import CairoNotFoundError, load_image
 from dreamstack.raster.io.metadata import read_metadata, write_metadata
 from dreamstack.raster.io.psd import load_psd, save_psd
 from dreamstack.raster.io.raw import load_raw
@@ -75,6 +75,7 @@ from dreamstack.raster.io.validation import (
 )
 
 __all__: list[str] = [
+    "CairoNotFoundError",
     "load_image",
     "save_image",
     "ImageFormat",

@@ -183,9 +183,24 @@ poetry add git+https://github.com/scape-agency/dreamstack-raster.git
 ```
 
 Runtime dependencies: NumPy, OpenCV (`opencv-python`) and SciPy, which
-`import dreamstack.raster` loads, plus Pillow, scikit-image, cairosvg (SVG
-loading; needs the system cairo library) and piexif, which are imported by the
-functions that use them.
+`import dreamstack.raster` loads, plus Pillow, scikit-image, cairosvg and
+piexif, which are imported by the functions that use them.
+
+SVG loading (`io.load_svg`, or `Image.open` on an `.svg` file) uses cairosvg,
+which needs the Cairo C library. pip cannot install Cairo, so install it with
+your system package manager:
+
+```bash
+brew install cairo          # macOS
+sudo apt install libcairo2  # Debian / Ubuntu
+sudo dnf install cairo      # Fedora
+```
+
+If Cairo is missing, SVG loading raises `dreamstack.raster.io.CairoNotFoundError`
+(an `OSError`) that names these packages; nothing else needs Cairo. On macOS,
+a Python that was not installed by Homebrew does not search Homebrew's
+`/opt/homebrew/lib`. The loader looks there itself, so you don't need to set
+`DYLD_FALLBACK_LIBRARY_PATH`.
 
 Optional extras (defined in `pyproject.toml`):
 

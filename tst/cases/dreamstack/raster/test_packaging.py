@@ -76,7 +76,10 @@ def test_every_declared_dependency_is_imported() -> None:
     code = "\n".join(p.read_text() for p in (SRC / "dreamstack").rglob("*.py"))
     for dist in _declared():
         name = re.escape(IMPORT_NAMES[dist])
-        pattern = rf"^\s*(import|from) {name}\b|require\(\s*\"{name}[\".]"
+        pattern = (
+            rf"^\s*(import|from) {name}\b"
+            rf"|(require|import_module)\(\s*\"{name}[\".]"
+        )
         assert re.search(pattern, code, re.M), dist
 
 

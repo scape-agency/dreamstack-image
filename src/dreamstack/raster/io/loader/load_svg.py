@@ -42,12 +42,20 @@ def load_svg(
     dpi: float = 96,
     **_options,  # noqa: ARG001
 ) -> Image:
-    """Load and rasterize SVG."""
+    """Load and rasterize SVG.
+
+    Needs the Cairo C library (``brew install cairo`` / ``apt install
+    libcairo2``); without it this raises
+    :class:`~dreamstack.raster.io.loader._cairo.CairoNotFoundError`.
+    """
     # pylint: disable=import-outside-toplevel
     from io import BytesIO
 
-    import cairosvg
     from PIL import Image as PILImage
+
+    from dreamstack.raster.io.loader._cairo import import_cairosvg
+
+    cairosvg = import_cairosvg()
 
     from dreamstack.raster.core.image import Image, ImageMetadata
     from dreamstack.raster.core.pixel import BitDepth, PixelData, PixelFormat
@@ -58,7 +66,8 @@ def load_svg(
     )
 
     # Load PNG data
-    pil_image = PILImage.open(BytesIO(png_data))  # type: ignore[arg-type]
+    # Cairo writes RGB PNGs for opaque drawings; always hand back RGBA.
+    pil_image = PILImage.open(BytesIO(png_data)).convert("RGBA")  # type: ignore[arg-type]
     array = np.array(pil_image)
 
     pixel_data = PixelData(
