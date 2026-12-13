@@ -13,7 +13,6 @@ AI-based background removal using rembg.
 
 """
 
-
 # =============================================================================
 # Imports
 # =============================================================================
@@ -25,9 +24,6 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from dreamstack.raster.effects.background._check_rembg_available import (
-    _check_rembg_available,
-)
 from dreamstack.raster.effects.background.removal_config import (
     ModelName,
     RemovalConfig,
@@ -72,13 +68,10 @@ def remove_background(
         >>> result = remove_background(image, model_name="u2net")
         >>> # result is RGBA with transparent background
     """
-    if not _check_rembg_available():
-        raise ImportError(
-            "rembg is required for background removal. Install with: pip install rembg"
-        )
+    # pylint: disable=import-outside-toplevel
+    from dreamstack.raster._optional import require
 
-    # pylint: disable=import-error,import-outside-toplevel
-    import rembg  # type: ignore[import-not-found]
+    rembg = require("rembg", extra="background", feature="Background removal")
 
     # Use config or defaults
     cfg = config or RemovalConfig()
@@ -107,9 +100,7 @@ def remove_background(
 
     # Validate input
     if image.ndim != 3:
-        raise ValueError(
-            f"Expected 3-channel image, got {image.ndim} dimensions"
-        )
+        raise ValueError(f"Expected 3-channel image, got {image.ndim} dimensions")
 
     # Convert to RGBA for rembg
     # pylint: disable=import-outside-toplevel

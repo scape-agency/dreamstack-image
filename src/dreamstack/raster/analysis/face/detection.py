@@ -13,7 +13,6 @@ Face and landmark detection using MediaPipe.
 
 """
 
-
 # =============================================================================
 # Imports
 # =============================================================================
@@ -148,14 +147,10 @@ def detect_faces(
         >>> faces = detect_faces(group_photo)
         >>> print(f"Found {len(faces)} faces")
     """
-    try:
-        # pylint: disable=import-outside-toplevel
-        import mediapipe as mp  # type: ignore[import-not-found]
-    except ImportError as exc:
-        raise ImportError(
-            "mediapipe is required for face detection. "
-            "Install with: pip install mediapipe"
-        ) from exc
+    # pylint: disable=import-outside-toplevel
+    from dreamstack.raster.analysis.face._mediapipe import load_mediapipe
+
+    mp = load_mediapipe("Face detection")
 
     import cv2  # pylint: disable=import-outside-toplevel
 
@@ -235,14 +230,10 @@ def detect_landmarks(
         >>> if landmarks and landmarks.left_eye:
         ...     print(f"Left eye at {landmarks.left_eye}")
     """
-    try:
-        # pylint: disable=import-outside-toplevel
-        import mediapipe as mp  # type: ignore[import-not-found]
-    except ImportError as exc:
-        raise ImportError(
-            "mediapipe is required for landmark detection. "
-            "Install with: pip install mediapipe"
-        ) from exc
+    # pylint: disable=import-outside-toplevel
+    from dreamstack.raster.analysis.face._mediapipe import load_mediapipe
+
+    mp = load_mediapipe("Face landmark detection")
 
     import cv2  # pylint: disable=import-outside-toplevel
 
@@ -283,21 +274,13 @@ def detect_landmarks(
             left_eye = points[LEFT_EYE_CENTER]
             right_eye = points[RIGHT_EYE_CENTER]
         except IndexError:
-            left_eye = (
-                points[LEFT_EYE_INNER]
-                if len(points) > LEFT_EYE_INNER
-                else None
-            )
+            left_eye = points[LEFT_EYE_INNER] if len(points) > LEFT_EYE_INNER else None
             right_eye = (
-                points[RIGHT_EYE_INNER]
-                if len(points) > RIGHT_EYE_INNER
-                else None
+                points[RIGHT_EYE_INNER] if len(points) > RIGHT_EYE_INNER else None
             )
 
         nose_tip = points[NOSE_TIP] if len(points) > NOSE_TIP else None
-        mouth_center = (
-            points[MOUTH_CENTER] if len(points) > MOUTH_CENTER else None
-        )
+        mouth_center = points[MOUTH_CENTER] if len(points) > MOUTH_CENTER else None
 
         return FaceLandmarks(
             points=points,

@@ -171,8 +171,7 @@ class ImageDescriber:
             except ImportError as exc:
                 raise ImportError(
                     "chimp-openai is required for OpenAI vision. "
-                    "Install with: pip install chimp-openai "
-                    "or poetry install --extras vision-openai"
+                    "Install with: pip install 'dreamstack-raster[vision]'"
                 ) from exc
 
         elif self.config.backend == "mistral":
@@ -187,8 +186,7 @@ class ImageDescriber:
             except ImportError as exc:
                 raise ImportError(
                     "chimp-mistral is required for Mistral vision. "
-                    "Install with: pip install chimp-mistral "
-                    "or poetry install --extras vision-mistral"
+                    "Install with: pip install 'dreamstack-raster[vision]'"
                 ) from exc
         else:
             raise ValueError(f"Unknown backend: {self.config.backend}")

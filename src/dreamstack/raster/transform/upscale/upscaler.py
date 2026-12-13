@@ -127,12 +127,10 @@ class ImageUpscaler(BaseUpscaler):
             ImportError: If PyTorch is not installed.
             FileNotFoundError: If model file doesn't exist.
         """
-        try:
-            import torch  # pylint: disable=import-outside-toplevel
-        except ImportError as exc:
-            raise ImportError(
-                "PyTorch is required for AI upscaling. Install with: pip install torch"
-            ) from exc
+        # pylint: disable=import-outside-toplevel
+        from dreamstack.raster._optional import require
+
+        torch = require("torch", extra="upscale", feature="AI upscaling")
 
         model_path = Path(model_path)
         if not model_path.exists():

@@ -7,7 +7,6 @@
 
 """Extract color palette from image."""
 
-
 # =============================================================================
 # Imports
 # =============================================================================
@@ -47,10 +46,6 @@ def extract_palette(
     Returns:
         Extracted Palette
     """
-    # pylint: disable=import-error,import-outside-toplevel
-    # pylint: disable=import-outside-toplevel
-    from sklearn.cluster import KMeans  # type: ignore[import-not-found]
-
     # Get RGB data
     rgb = image.to_rgb()
     data = rgb.data
@@ -73,10 +68,7 @@ def extract_palette(
         pixels = pixels[mask]
 
     if method == "kmeans":
-        # K-means clustering
-        kmeans = KMeans(n_clusters=num_colors, random_state=42, n_init=10)
-        kmeans.fit(pixels)
-        centers = kmeans.cluster_centers_
+        centers = _kmeans(pixels, num_colors)
 
     elif method == "median_cut":
         centers = _median_cut(pixels, num_colors)
@@ -90,9 +82,7 @@ def extract_palette(
     # Create palette
     colors = []
     for center in centers:
-        color = Color(
-            int(center[0] * 255), int(center[1] * 255), int(center[2] * 255)
-        )
+        color = Color(int(center[0] * 255), int(center[1] * 255), int(center[2] * 255))
         colors.append(color)
 
     palette = Palette(colors=colors)
@@ -136,14 +126,20 @@ def _median_cut(pixels: np.ndarray, num_colors: int) -> np.ndarray:
     return centers
 
 
-def _octree_quantize(pixels: np.ndarray, num_colors: int) -> np.ndarray:
-    """Simplified octree quantization (falls back to k-means)."""
-    # Full octree implementation is complex
-    # For now, use k-means as fallback
-    # pylint: disable=import-error,import-outside-toplevel
+def _kmeans(pixels: np.ndarray, num_colors: int) -> np.ndarray:
+    """Cluster centres by k-means (scikit-learn, the ``palette`` extra)."""
     # pylint: disable=import-outside-toplevel
-    from sklearn.cluster import KMeans  # type: ignore[import-not-found]
+    from dreamstack.raster._optional import require
 
-    kmeans = KMeans(n_clusters=num_colors, random_state=42, n_init=10)
+    cluster = require(
+        "sklearn.cluster", extra="palette", feature="k-means palette extraction"
+    )
+    kmeans = cluster.KMeans(n_clusters=num_colors, random_state=42, n_init=10)
     kmeans.fit(pixels)
     return kmeans.cluster_centers_
+
+
+def _octree_quantize(pixels: np.ndarray, num_colors: int) -> np.ndarray:
+    """Simplified octree quantization (falls back to k-means)."""
+    # Full octree implementation is complex; for now, use k-means.
+    return _kmeans(pixels, num_colors)

@@ -141,7 +141,7 @@ class GroundingDinoSamDetector(BaseDetector):
         except ImportError as exc:
             raise ImportError(
                 "groundingdino-py is required for Grounding DINO. "
-                "Install with: pip install groundingdino-py"
+                "Install with: pip install 'dreamstack-raster[detection]'"
             ) from exc
 
         # Download model if needed
@@ -171,7 +171,7 @@ class GroundingDinoSamDetector(BaseDetector):
         except ImportError as exc:
             raise ImportError(
                 "segment-anything is required for SAM. "
-                "Install with: pip install segment-anything"
+                "Install with: pip install 'dreamstack-raster[detection]'"
             ) from exc
 
         model_dir = self._get_model_dir()

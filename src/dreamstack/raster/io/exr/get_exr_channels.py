@@ -13,7 +13,6 @@ Get information about channels in EXR files.
 
 """
 
-
 # =============================================================================
 # Imports
 # =============================================================================
@@ -34,13 +33,10 @@ def get_exr_channels(path: str | Path) -> dict[str, dict]:
     Returns:
         Dictionary of channel names to channel info
     """
-    try:
-        # pylint: disable=import-outside-toplevel
-        import OpenEXR
-    except ImportError as exc:
-        raise ImportError(
-            "OpenEXR package required for this function"
-        ) from exc
+    # pylint: disable=import-outside-toplevel
+    from dreamstack.raster._optional import require
+
+    OpenEXR = require("OpenEXR", extra="exr", feature="EXR channel listing")
 
     path = Path(path)
     exr_file = OpenEXR.InputFile(str(path))

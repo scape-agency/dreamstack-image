@@ -14,7 +14,6 @@ Includes eye alignment and scale normalization.
 
 """
 
-
 # =============================================================================
 # Imports
 # =============================================================================
@@ -102,7 +101,9 @@ def align_eyes(
     angle = np.degrees(np.arctan2(delta[1], delta[0]))
 
     # Get center between eyes
-    center = ((left_eye + right_eye) / 2).astype(int)
+    # (OpenCV wants a tuple of Python floats, not NumPy integers.)
+    cx, cy = (left_eye + right_eye) / 2
+    center = (float(cx), float(cy))
 
     # Compute scale if target distance specified
     current_distance = np.linalg.norm(delta)
@@ -113,7 +114,7 @@ def align_eyes(
 
     # Create transformation matrix
     M = cv2.getRotationMatrix2D(  # pylint: disable=invalid-name
-        tuple(center), float(angle), float(scale)
+        center, float(angle), float(scale)
     )
 
     # Apply transformation
@@ -148,11 +149,11 @@ def _detect_eye_landmarks(
 
     Internal function to detect eye positions.
     """
-    try:
-        # pylint: disable=import-outside-toplevel
-        import mediapipe as mp  # type: ignore[import-not-found]
-    except ImportError:
-        return None
+    # Without mediapipe, fail loudly rather than return "no face found".
+    # pylint: disable=import-outside-toplevel
+    from dreamstack.raster.analysis.face._mediapipe import load_mediapipe
+
+    mp = load_mediapipe("Eye detection (pass landmarks= to skip)")
 
     mp_face_mesh = mp.solutions.face_mesh
 
@@ -278,11 +279,11 @@ def _detect_face_bbox(
 
     Internal function using MediaPipe Face Detection.
     """
-    try:
-        # pylint: disable=import-outside-toplevel
-        import mediapipe as mp  # type: ignore[import-not-found]
-    except ImportError:
-        return None
+    # Without mediapipe, fail loudly rather than return "no face found".
+    # pylint: disable=import-outside-toplevel
+    from dreamstack.raster.analysis.face._mediapipe import load_mediapipe
+
+    mp = load_mediapipe("Face detection (pass face_bbox= to skip)")
 
     mp_face_detection = mp.solutions.face_detection
 

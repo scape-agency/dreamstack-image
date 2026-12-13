@@ -96,13 +96,10 @@ class DepthResult:
         Returns:
             RGB image with depth colorized.
         """
-        try:
-            import matplotlib.pyplot as plt  # pylint: disable=import-outside-toplevel
-        except ImportError as exc:
-            raise ImportError(
-                "matplotlib required for colormaps. "
-                "Install with: pip install matplotlib"
-            ) from exc
+        # pylint: disable=import-outside-toplevel
+        from dreamstack.raster._optional import require
+
+        plt = require("matplotlib.pyplot", extra="depth", feature="Depth colormaps")
 
         cmap = plt.get_cmap(colormap)
         colored = cmap(self.depth_normalized)[:, :, :3]
@@ -143,14 +140,13 @@ class DepthEstimator:
         if self._model_loaded:
             return
 
-        try:
-            # pylint: disable=import-outside-toplevel
-            from transformers import pipeline
-        except ImportError as exc:
-            raise ImportError(
-                "Depth estimation requires the optional 'transformers' package. "
-                "Install it with: pip install 'dreamstack-raster[detection]'"
-            ) from exc
+        # pylint: disable=import-outside-toplevel
+        from dreamstack.raster._optional import require
+
+        pipeline = require(
+            "transformers", extra="depth", feature="Depth estimation"
+        ).pipeline
+        require("torch", extra="depth", feature="Depth estimation")
 
         device = self._resolve_device()
 
@@ -170,8 +166,7 @@ class DepthEstimator:
                 if torch.cuda.is_available():
                     return 0  # GPU
                 elif (
-                    hasattr(torch.backends, "mps")
-                    and torch.backends.mps.is_available()
+                    hasattr(torch.backends, "mps") and torch.backends.mps.is_available()
                 ):
                     return "mps"
                 else:
@@ -218,9 +213,7 @@ class DepthEstimator:
         max_depth = float(depth_map.max())
 
         if max_depth > min_depth:
-            depth_normalized = (depth_map - min_depth) / (
-                max_depth - min_depth
-            )
+            depth_normalized = (depth_map - min_depth) / (max_depth - min_depth)
         else:
             depth_normalized = np.zeros_like(depth_map)
 

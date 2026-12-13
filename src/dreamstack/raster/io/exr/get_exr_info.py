@@ -13,7 +13,6 @@ Get information about EXR files.
 
 """
 
-
 # =============================================================================
 # Imports
 # =============================================================================
@@ -34,12 +33,10 @@ def get_exr_info(path: str | Path) -> dict:
     Returns:
         Dictionary with EXR file information
     """
-    try:
-        import OpenEXR  # pylint: disable=import-outside-toplevel
-    except ImportError as exc:
-        raise ImportError(
-            "OpenEXR package required for this function"
-        ) from exc
+    # pylint: disable=import-outside-toplevel
+    from dreamstack.raster._optional import require
+
+    OpenEXR = require("OpenEXR", extra="exr", feature="EXR header inspection")
 
     path = Path(path)
     exr_file = OpenEXR.InputFile(str(path))

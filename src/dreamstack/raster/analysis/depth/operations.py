@@ -13,7 +13,6 @@ Functional interface for depth estimation and depth map utilities.
 
 """
 
-
 # =============================================================================
 # Imports
 # =============================================================================
@@ -167,12 +166,10 @@ def colorize_depth(
         >>> colored = colorize_depth(depth, colormap="plasma")
         >>> cv2.imwrite("depth_colored.png", cv2.cvtColor(colored, cv2.COLOR_RGB2BGR))
     """
-    try:
-        import matplotlib  # pylint: disable=import-outside-toplevel
-    except ImportError as exc:
-        raise ImportError(
-            "matplotlib required for colormaps. Install with: pip install matplotlib"
-        ) from exc
+    # pylint: disable=import-outside-toplevel
+    from dreamstack.raster._optional import require
+
+    matplotlib = require("matplotlib", extra="depth", feature="Depth colormaps")
 
     # Normalize if needed
     if normalize and (depth.max() > 1.0 or depth.min() < 0.0):
@@ -220,9 +217,7 @@ def save_depth_image(
         colored = colorize_depth(depth, colormap)
         cv2.imwrite(  # pylint: disable=no-member
             str(output_path),
-            cv2.cvtColor(
-                colored, cv2.COLOR_RGB2BGR
-            ),  # pylint: disable=no-member
+            cv2.cvtColor(colored, cv2.COLOR_RGB2BGR),  # pylint: disable=no-member
         )
     elif as_16bit:
         # Save as 16-bit for precision
