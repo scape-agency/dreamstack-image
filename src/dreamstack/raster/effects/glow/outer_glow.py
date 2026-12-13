@@ -97,9 +97,9 @@ def outer_glow(
 
     # Create glow layer
     glow_layer = np.zeros((glow_h, glow_w, 4), dtype=np.float32)
-    glow_layer[:, :, 0] = color[2]  # B
+    glow_layer[:, :, 0] = color[0]  # R (arrays are RGBA)
     glow_layer[:, :, 1] = color[1]  # G
-    glow_layer[:, :, 2] = color[0]  # R
+    glow_layer[:, :, 2] = color[2]  # B
     glow_layer[:, :, 3] = glow * 255
 
     # Create result

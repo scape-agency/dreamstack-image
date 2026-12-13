@@ -99,7 +99,7 @@ def inner_glow(
     glow = glow * alpha * opacity
 
     # Apply glow color using screen blend
-    glow_color = np.array([color[2], color[1], color[0]], dtype=np.float32)
+    glow_color = np.array(color[:3], dtype=np.float32)  # RGB
 
     for c in range(3):
         # Screen blend: 1 - (1 - a) * (1 - b)

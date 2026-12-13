@@ -121,18 +121,18 @@ def stroke_effect(
     stroke_mask = stroke_mask * opacity
 
     # Apply stroke color
-    stroke_bgr = np.array([color[2], color[1], color[0]], dtype=np.float32)
+    stroke_rgb = np.array(color[:3], dtype=np.float32)  # RGB
 
     if position == "inside":
         for c in range(3):
             base = result[:, :, c] / 255.0
             result[:, :, c] = (
-                base * (1 - stroke_mask) + stroke_bgr[c] * stroke_mask
+                base * (1 - stroke_mask) + stroke_rgb[c] * stroke_mask
             ) * 255
     else:
         # For outside/center, composite stroke then image
         for c in range(3):
-            result[:, :, c] = stroke_bgr[c] * stroke_mask
+            result[:, :, c] = stroke_rgb[c] * stroke_mask
         result[:, :, 3] = stroke_mask * 255
 
         # Composite original on top

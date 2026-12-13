@@ -110,7 +110,7 @@ def inner_shadow(
     shadow = inverted * alpha * opacity
 
     # Apply shadow color
-    shadow_color = np.array([color[2], color[1], color[0]], dtype=np.float32)
+    shadow_color = np.array(color[:3], dtype=np.float32)  # RGB
 
     # Blend shadow with image
     for c in range(3):

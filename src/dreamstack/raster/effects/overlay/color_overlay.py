@@ -69,7 +69,7 @@ def color_overlay(
     result = img.astype(np.float32)
     alpha = img[:, :, 3].astype(np.float32) / 255.0
 
-    overlay_color = np.array([color[2], color[1], color[0]], dtype=np.float32)
+    overlay_color = np.array(color[:3], dtype=np.float32)  # RGB
 
     for c in range(3):
         base = result[:, :, c] / 255.0

@@ -99,16 +99,13 @@ def gradient_overlay(
         t = 1 - t
 
     # Interpolate colors
-    start_bgr = np.array(
-        [start_color[2], start_color[1], start_color[0]], dtype=np.float32
-    )
-    end_bgr = np.array(
-        [end_color[2], end_color[1], end_color[0]], dtype=np.float32
-    )
+    # Arrays are RGBA (doc/conventions.md); keep the colours in RGB order.
+    start_rgb = np.array(start_color[:3], dtype=np.float32)
+    end_rgb = np.array(end_color[:3], dtype=np.float32)
 
     for c in range(3):
         base = result[:, :, c] / 255.0
-        grad_color = (start_bgr[c] * (1 - t) + end_bgr[c] * t) / 255.0
+        grad_color = (start_rgb[c] * (1 - t) + end_rgb[c] * t) / 255.0
 
         if blend_mode == "normal":
             blended = grad_color

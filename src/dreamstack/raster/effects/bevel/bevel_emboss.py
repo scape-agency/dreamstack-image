@@ -126,18 +126,18 @@ def bevel_emboss(
     # Apply highlight color (screen blend)
     hl_color = np.array(
         [
-            style.highlight_color[2],
-            style.highlight_color[1],
             style.highlight_color[0],
+            style.highlight_color[1],
+            style.highlight_color[2],
         ],
         dtype=np.float32,
     )
 
     sh_color = np.array(
         [
-            style.shadow_color[2],
-            style.shadow_color[1],
             style.shadow_color[0],
+            style.shadow_color[1],
+            style.shadow_color[2],
         ],
         dtype=np.float32,
     )

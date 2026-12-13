@@ -105,9 +105,9 @@ def drop_shadow(
 
     # Create shadow layer
     shadow_layer = np.zeros((shadow_h, shadow_w, 4), dtype=np.float32)
-    shadow_layer[:, :, 0] = color[2]  # B
+    shadow_layer[:, :, 0] = color[0]  # R (arrays are RGBA)
     shadow_layer[:, :, 1] = color[1]  # G
-    shadow_layer[:, :, 2] = color[0]  # R
+    shadow_layer[:, :, 2] = color[2]  # B
     shadow_layer[:, :, 3] = shadow * 255
 
     # Create result with padding
