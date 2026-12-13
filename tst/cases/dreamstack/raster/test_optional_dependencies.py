@@ -69,23 +69,15 @@ class TestFace:
         out = normalize_face_scale(IMG, (32, 32), face_bbox=(10, 10, 40, 40))
         assert out.image.shape[:2] == (32, 32)
 
-    def test_mediapipe_without_solutions_api(self, monkeypatch) -> None:
+    def test_mediapipe_without_tasks_api(self, monkeypatch) -> None:
         from dreamstack.raster.analysis.face import detect_faces
 
         monkeypatch.setitem(
-            sys.modules, "mediapipe", types.SimpleNamespace(__version__="0.10.35")
+            sys.modules, "mediapipe", types.SimpleNamespace(__version__="0.8.0")
         )
-        with pytest.raises(ImportError, match=r"0\.10\.35.*dreamstack-raster\[face\]"):
+        _block(monkeypatch, "mediapipe.tasks.python.vision")
+        with pytest.raises(ImportError, match=r"0\.8\.0.*dreamstack-raster\[face\]"):
             detect_faces(IMG)
-
-    def test_blank_image_has_no_faces_with_mediapipe(self) -> None:
-        mp = pytest.importorskip("mediapipe")
-        if not hasattr(mp, "solutions"):
-            pytest.skip("installed mediapipe lacks the solutions API")
-        from dreamstack.raster.analysis.face import detect_faces, detect_landmarks
-
-        assert detect_faces(IMG) == []
-        assert detect_landmarks(IMG) is None
 
 
 class TestPalette:

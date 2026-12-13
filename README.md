@@ -197,7 +197,7 @@ Optional extras (defined in `pyproject.toml`):
 | `heif` | Pillow-heif | HEIC/HEIF loading |
 | `detection` | ultralytics, transformers, groundingdino-py, segment-anything | `detection` backends |
 | `vision` | chimp-openai, chimp-mistral | `detection.ImageDescriber` |
-| `face` | mediapipe (< 0.10.30, which needs NumPy 1.x) | `analysis.face` detection and alignment |
+| `face` | mediapipe (>= 0.10.30, Tasks API) | `analysis.face` detection and alignment |
 | `palette` | scikit-learn | `color.extract_palette` (`kmeans`, `octree`) |
 | `depth` | transformers, torch, matplotlib | `analysis.depth` estimation and colormaps |
 | `upscale` | torch | `transform.ImageUpscaler` |
@@ -209,9 +209,21 @@ pip install "dreamstack-raster[psd,exr] @ git+https://github.com/scape-agency/dr
 ```
 
 A missing optional backend raises an `ImportError` naming the extra to
-install. The `face` extra pins MediaPipe below 0.10.30 (the face code uses its
-`mp.solutions` API, removed in 0.10.30), and those MediaPipe releases require
-NumPy 1.x, so the package accepts NumPy `>=1.26,<3`.
+install.
+
+The `face` extra uses MediaPipe's Tasks API (`FaceDetector`,
+`FaceLandmarker`) and runs on NumPy 2. Those tasks need model files that
+MediaPipe does not bundle. On first use, `analysis.face` downloads two models
+published by Google and checks them against pinned SHA-256 hashes:
+[`blaze_face_short_range.tflite`](https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite)
+(~230 KB) and
+[`face_landmarker.task`](https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task)
+(~3.7 MB). It caches them in `$DREAMSTACK_RASTER_MODEL_DIR`, or in
+`~/.cache/dreamstack/raster/models` (honouring `XDG_CACHE_HOME`) if that
+variable is unset. On an offline machine, copy the two files there yourself.
+Recent MediaPipe releases depend on `opencv-contrib-python`, which installs
+the same `cv2` module as this package's `opencv-python`. The lock file keeps
+the two at the same version.
 
 ## Usage
 

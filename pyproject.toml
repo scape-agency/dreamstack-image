@@ -63,8 +63,7 @@ priority = "supplemental"
 
 [tool.poetry.dependencies]
 # Core image processing
-# >=1.26: the face extra (mediapipe < 0.10.30) still requires NumPy 1.x.
-numpy = ">=1.26,<3.0"
+numpy = ">=2.0,<3.0"
 pillow = "^12.1.1"
 scikit-image = "^0.26.0"
 opencv-python = "^4.10.0"
@@ -97,9 +96,8 @@ transformers = { version = "^5.3.0", optional = true }
 groundingdino-py = { version = "^0.4.0", optional = true }
 segment-anything = { version = "^1.0", optional = true }
 
-# Face detection / alignment
-# 0.10.30 removed the mp.solutions API this package uses.
-mediapipe = { version = ">=0.10.14,<0.10.30", optional = true }
+# Face detection / alignment (MediaPipe Tasks API; models fetched on first use)
+mediapipe = { version = ">=0.10.30", optional = true }
 
 # k-means palette extraction
 scikit-learn = { version = "^1.5", optional = true }

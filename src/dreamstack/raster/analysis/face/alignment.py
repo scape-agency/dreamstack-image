@@ -65,7 +65,7 @@ def align_eyes(
     Optionally scales to achieve a target inter-eye distance.
 
     Args:
-        image: Input image (BGR, 3 channels).
+        image: Input image (RGB, RGBA or grayscale, uint8).
         landmarks: Optional eye landmark positions [(left_eye), (right_eye)].
         target_eye_distance: Optional target distance between eyes in pixels.
 
@@ -136,7 +136,10 @@ def align_eyes(
     return AlignmentResult(
         image=aligned,
         transform_matrix=transform_3x3,
-        eye_positions=(tuple(left_eye), tuple(right_eye)),
+        eye_positions=(
+            (int(left_eye[0]), int(left_eye[1])),
+            (int(right_eye[0]), int(right_eye[1])),
+        ),
         scale_factor=float(scale),
         rotation_angle=float(angle),
     )
@@ -145,54 +148,17 @@ def align_eyes(
 def _detect_eye_landmarks(
     image: NDArray[np.uint8],
 ) -> list[tuple[int, int]] | None:
-    """Detect eye landmarks using MediaPipe.
+    """Detect eye positions with MediaPipe's FaceLandmarker.
 
-    Internal function to detect eye positions.
+    Without mediapipe this raises rather than returning "no face found".
     """
-    # Without mediapipe, fail loudly rather than return "no face found".
     # pylint: disable=import-outside-toplevel
-    from dreamstack.raster.analysis.face._mediapipe import load_mediapipe
+    from dreamstack.raster.analysis.face.detection import _detect_landmarks
 
-    mp = load_mediapipe("Eye detection (pass landmarks= to skip)")
-
-    mp_face_mesh = mp.solutions.face_mesh
-
-    with mp_face_mesh.FaceMesh(
-        static_image_mode=True,
-        max_num_faces=1,
-        min_detection_confidence=0.5,
-    ) as face_mesh:
-        # MediaPipe expects RGB
-        import cv2  # pylint: disable=import-outside-toplevel
-
-        rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-        results = face_mesh.process(rgb)
-
-        if not results.multi_face_landmarks:
-            return None
-
-        landmarks = results.multi_face_landmarks[0]
-        h, w = image.shape[:2]
-
-        # Eye landmark indices for MediaPipe Face Mesh
-        # pylint: disable=invalid-name
-        LEFT_EYE_CENTER = 468
-        RIGHT_EYE_CENTER = 473
-        LEFT_EYE_INNER = 133
-        RIGHT_EYE_INNER = 362
-        # pylint: enable=invalid-name
-
-        try:
-            left = landmarks.landmark[LEFT_EYE_CENTER]
-            right = landmarks.landmark[RIGHT_EYE_CENTER]
-        except IndexError:
-            left = landmarks.landmark[LEFT_EYE_INNER]
-            right = landmarks.landmark[RIGHT_EYE_INNER]
-
-        return [
-            (int(left.x * w), int(left.y * h)),
-            (int(right.x * w), int(right.y * h)),
-        ]
+    found = _detect_landmarks(image, 0.5, "Eye detection (pass landmarks= to skip)")
+    if found is None or found.left_eye is None or found.right_eye is None:
+        return None
+    return [found.left_eye, found.right_eye]
 
 
 def normalize_face_scale(
@@ -275,41 +241,15 @@ def normalize_face_scale(
 def _detect_face_bbox(
     image: NDArray[np.uint8],
 ) -> tuple[int, int, int, int] | None:
-    """Detect face bounding box.
+    """Detect the most confident face with MediaPipe's FaceDetector.
 
-    Internal function using MediaPipe Face Detection.
+    Without mediapipe this raises rather than returning "no face found".
     """
-    # Without mediapipe, fail loudly rather than return "no face found".
     # pylint: disable=import-outside-toplevel
-    from dreamstack.raster.analysis.face._mediapipe import load_mediapipe
+    from dreamstack.raster.analysis.face.detection import _detect_faces
 
-    mp = load_mediapipe("Face detection (pass face_bbox= to skip)")
-
-    mp_face_detection = mp.solutions.face_detection
-
-    with mp_face_detection.FaceDetection(
-        model_selection=1,
-        min_detection_confidence=0.5,
-    ) as face_detection:
-        import cv2  # pylint: disable=import-outside-toplevel
-
-        rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-        results = face_detection.process(rgb)
-
-        if not results.detections:
-            return None
-
-        # Get first face
-        detection = results.detections[0]
-        bbox = detection.location_data.relative_bounding_box
-
-        h, w = image.shape[:2]
-        x1 = int(bbox.xmin * w)
-        y1 = int(bbox.ymin * h)
-        x2 = int((bbox.xmin + bbox.width) * w)
-        y2 = int((bbox.ymin + bbox.height) * h)
-
-        return (x1, y1, x2, y2)
+    faces = _detect_faces(image, 0.5, 1, "Face detection (pass face_bbox= to skip)")
+    return faces[0].as_tuple() if faces else None
 
 
 def compute_inverse_transform(

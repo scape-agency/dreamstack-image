@@ -9,7 +9,9 @@
 Dreamstack Raster - Face Detection Operations
 =========================
 
-Face and landmark detection using MediaPipe.
+Face and landmark detection using MediaPipe's Tasks API
+(FaceDetector / FaceLandmarker). The model files are downloaded on first
+use; see ``_models.py`` for where they come from and where they are cached.
 
 """
 
@@ -107,7 +109,7 @@ def detect_face(
     Returns the largest/most confident face detection.
 
     Args:
-        image: Input image (BGR, 3 channels).
+        image: Input image (RGB, RGBA or grayscale, uint8).
         min_confidence: Minimum detection confidence.
 
     Returns:
@@ -136,7 +138,7 @@ def detect_faces(
     """Detect all faces in an image.
 
     Args:
-        image: Input image (BGR, 3 channels).
+        image: Input image (RGB, RGBA or grayscale, uint8).
         min_confidence: Minimum detection confidence.
         max_faces: Maximum number of faces to return.
 
@@ -147,48 +149,32 @@ def detect_faces(
         >>> faces = detect_faces(group_photo)
         >>> print(f"Found {len(faces)} faces")
     """
+    return _detect_faces(image, min_confidence, max_faces, "Face detection")
+
+
+def _detect_faces(
+    image: NDArray[np.uint8],
+    min_confidence: float,
+    max_faces: int,
+    feature: str,
+) -> list[FaceBbox]:
+    """Run MediaPipe's FaceDetector; boxes clamped to the image, best first."""
     # pylint: disable=import-outside-toplevel
-    from dreamstack.raster.analysis.face._mediapipe import load_mediapipe
+    from dreamstack.raster.analysis.face._mediapipe import run_face_detector
 
-    mp = load_mediapipe("Face detection")
-
-    import cv2  # pylint: disable=import-outside-toplevel
-
-    mp_face_detection = mp.solutions.face_detection
-
-    with mp_face_detection.FaceDetection(
-        model_selection=1,
-        min_detection_confidence=min_confidence,
-    ) as face_detection:
-        rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-        results = face_detection.process(rgb)
-
-        if not results.detections:
-            return []
-
-        h, w = image.shape[:2]
-        faces = []
-
-        for detection in results.detections[:max_faces]:
-            bbox = detection.location_data.relative_bounding_box
-            confidence = detection.score[0] if detection.score else 1.0
-
-            x1 = int(max(0, bbox.xmin * w))
-            y1 = int(max(0, bbox.ymin * h))
-            x2 = int(min(w, (bbox.xmin + bbox.width) * w))
-            y2 = int(min(h, (bbox.ymin + bbox.height) * h))
-
-            faces.append(
-                FaceBbox(
-                    x1=x1,
-                    y1=y1,
-                    x2=x2,
-                    y2=y2,
-                    confidence=confidence,
-                )
-            )
-
-        return faces
+    h, w = image.shape[:2]
+    faces = [
+        FaceBbox(
+            x1=max(0, x),
+            y1=max(0, y),
+            x2=min(w, x + bw),
+            y2=min(h, y + bh),
+            confidence=score,
+        )
+        for x, y, bw, bh, score in run_face_detector(image, min_confidence, feature)
+    ]
+    faces.sort(key=lambda f: f.confidence, reverse=True)
+    return faces[:max_faces]
 
 
 @dataclass
@@ -214,12 +200,12 @@ def detect_landmarks(
     image: NDArray[np.uint8],
     min_confidence: float = 0.5,
 ) -> FaceLandmarks | None:
-    """Detect face landmarks using MediaPipe Face Mesh.
+    """Detect face landmarks using MediaPipe's FaceLandmarker.
 
-    Returns 468 facial landmarks plus iris landmarks.
+    Returns 468 facial landmarks plus 10 iris landmarks.
 
     Args:
-        image: Input image (BGR, 3 channels).
+        image: Input image (RGB, RGBA or grayscale, uint8).
         min_confidence: Minimum detection confidence.
 
     Returns:
@@ -230,65 +216,49 @@ def detect_landmarks(
         >>> if landmarks and landmarks.left_eye:
         ...     print(f"Left eye at {landmarks.left_eye}")
     """
+    return _detect_landmarks(image, min_confidence, "Face landmark detection")
+
+
+# MediaPipe face-mesh indices (478-point model with irises).
+_LEFT_EYE_CENTER = 468
+_RIGHT_EYE_CENTER = 473
+_LEFT_EYE_INNER = 133
+_RIGHT_EYE_INNER = 362
+_NOSE_TIP = 4
+_MOUTH_CENTER = 13
+
+
+def _detect_landmarks(
+    image: NDArray[np.uint8],
+    min_confidence: float,
+    feature: str,
+) -> FaceLandmarks | None:
+    """Run MediaPipe's FaceLandmarker and convert to pixel landmarks."""
     # pylint: disable=import-outside-toplevel
-    from dreamstack.raster.analysis.face._mediapipe import load_mediapipe
+    from dreamstack.raster.analysis.face._mediapipe import run_face_landmarker
 
-    mp = load_mediapipe("Face landmark detection")
+    normalised = run_face_landmarker(image, min_confidence, feature)
+    if normalised is None:
+        return None
 
-    import cv2  # pylint: disable=import-outside-toplevel
+    h, w = image.shape[:2]
+    points = [(int(x * w), int(y * h)) for x, y in normalised]
 
-    mp_face_mesh = mp.solutions.face_mesh
+    def point(index: int) -> tuple[int, int] | None:
+        return points[index] if len(points) > index else None
 
-    with mp_face_mesh.FaceMesh(
-        static_image_mode=True,
-        max_num_faces=1,
-        refine_landmarks=True,
-        min_detection_confidence=min_confidence,
-    ) as face_mesh:
-        rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-        results = face_mesh.process(rgb)
+    if len(points) > _RIGHT_EYE_CENTER:
+        left_eye, right_eye = points[_LEFT_EYE_CENTER], points[_RIGHT_EYE_CENTER]
+    else:
+        left_eye, right_eye = point(_LEFT_EYE_INNER), point(_RIGHT_EYE_INNER)
 
-        if not results.multi_face_landmarks:
-            return None
-
-        landmarks = results.multi_face_landmarks[0]
-        h, w = image.shape[:2]
-
-        # Convert all landmarks to pixel coordinates
-        points = [(int(lm.x * w), int(lm.y * h)) for lm in landmarks.landmark]
-
-        # Key landmark indices
-        # pylint: disable=invalid-name
-        LEFT_EYE_CENTER = 468
-        RIGHT_EYE_CENTER = 473
-        NOSE_TIP = 4
-        MOUTH_CENTER = 13
-
-        # Fallback indices
-        LEFT_EYE_INNER = 133
-        RIGHT_EYE_INNER = 362
-        # pylint: enable=invalid-name
-
-        # Extract key landmarks
-        try:
-            left_eye = points[LEFT_EYE_CENTER]
-            right_eye = points[RIGHT_EYE_CENTER]
-        except IndexError:
-            left_eye = points[LEFT_EYE_INNER] if len(points) > LEFT_EYE_INNER else None
-            right_eye = (
-                points[RIGHT_EYE_INNER] if len(points) > RIGHT_EYE_INNER else None
-            )
-
-        nose_tip = points[NOSE_TIP] if len(points) > NOSE_TIP else None
-        mouth_center = points[MOUTH_CENTER] if len(points) > MOUTH_CENTER else None
-
-        return FaceLandmarks(
-            points=points,
-            left_eye=left_eye,
-            right_eye=right_eye,
-            nose_tip=nose_tip,
-            mouth_center=mouth_center,
-        )
+    return FaceLandmarks(
+        points=points,
+        left_eye=left_eye,
+        right_eye=right_eye,
+        nose_tip=point(_NOSE_TIP),
+        mouth_center=point(_MOUTH_CENTER),
+    )
 
 
 def crop_face(

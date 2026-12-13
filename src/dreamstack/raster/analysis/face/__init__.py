@@ -10,7 +10,7 @@ Dreamstack Raster - Face Analysis Module
 ========================================
 
 Face detection, landmark detection, and alignment utilities.
-Uses MediaPipe for face mesh detection when available.
+Uses MediaPipe's Tasks API (the ``face`` extra) for detection and landmarks.
 
 """
 
