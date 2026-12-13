@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [ "dev" ]
+    branches: [ "dev", "main", "pro" ]
   pull_request:
-    branches: [ "dev" ]
+    branches: [ "dev", "main", "pro" ]
 
 jobs:
   build-and-test:
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11"]
+        python-version: ["3.12", "3.13"]
 
     steps:
       - name: Checkout repository
@@ -37,15 +37,8 @@ jobs:
       - name: Install dependencies
         run: poetry install --no-interaction --no-ansi
 
-      - name: Lint (ruff/flake8 if available)
-        run: |
-          if command -v ruff >/dev/null 2>&1; then
-            poetry run ruff check .
-          elif command -v flake8 >/dev/null 2>&1; then
-            poetry run flake8 . || true
-          else
-            echo "No linter found (ruff/flake8). Skipping."
-          fi
+      - name: Lint (ruff, from the dev group)
+        run: poetry run ruff check src
 
       - name: Type check (mypy if available)
         run: |

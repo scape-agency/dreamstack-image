@@ -168,8 +168,9 @@ Preprocessing for model input: `preprocess`, `PreprocessingPipeline`,
 ## Installation
 
 Requires Python `>=3.12,<3.14`. The package is distributed from Scape
-Agency's GitHub, and its `dreamstack` dependency is a git dependency on
-`scape-agency/dreamstack` (it supplies the shared `dreamstack` namespace).
+Agency's GitHub. It installs only `dreamstack/raster/` as a portion of the
+shared `dreamstack` namespace, so it can sit beside the root `dreamstack`
+distribution and the other `dreamstack-*` packages in any install order.
 
 ```bash
 pip install "dreamstack-raster @ git+https://github.com/scape-agency/dreamstack-raster.git"
@@ -181,10 +182,10 @@ Or with Poetry:
 poetry add git+https://github.com/scape-agency/dreamstack-raster.git
 ```
 
-Declared runtime dependencies: NumPy, Pillow, scikit-image, opencv-python,
-SciPy, colour-science, freetype-py, svgwrite, cairosvg and piexif. Importing
-`dreamstack.raster` loads every subpackage, so NumPy, OpenCV and SciPy must
-be installed even for array-only work.
+Runtime dependencies: NumPy, OpenCV (`opencv-python`) and SciPy, which
+`import dreamstack.raster` loads, plus Pillow, scikit-image, cairosvg (SVG
+loading; needs the system cairo library) and piexif, which are imported by the
+functions that use them.
 
 Optional extras (defined in `pyproject.toml`):
 
@@ -196,6 +197,11 @@ Optional extras (defined in `pyproject.toml`):
 | `heif` | Pillow-heif | HEIC/HEIF loading |
 | `detection` | ultralytics, transformers, groundingdino-py, segment-anything | `detection` backends |
 | `vision` | chimp-openai, chimp-mistral | `detection.ImageDescriber` |
+| `face` | mediapipe (< 0.10.30, which needs NumPy 1.x) | `analysis.face` detection and alignment |
+| `palette` | scikit-learn | `color.extract_palette` (`kmeans`, `octree`) |
+| `depth` | transformers, torch, matplotlib | `analysis.depth` estimation and colormaps |
+| `upscale` | torch | `transform.ImageUpscaler` |
+| `background` | rembg | `effects.remove_background` |
 | `all` | all of the above | |
 
 ```bash
@@ -203,9 +209,9 @@ pip install "dreamstack-raster[psd,exr] @ git+https://github.com/scape-agency/dr
 ```
 
 A missing optional backend raises an `ImportError` naming the extra to
-install. A few features import packages that no extra provides: face
-detection and alignment need `mediapipe`, `color.extract_palette` needs
-`scikit-learn`, and depth estimation and `ImageUpscaler` need `torch`.
+install. The `face` extra pins MediaPipe below 0.10.30 (the face code uses its
+`mp.solutions` API, removed in 0.10.30), and those MediaPipe releases require
+NumPy 1.x, so the package accepts NumPy `>=1.26,<3`.
 
 ## Usage
 
@@ -269,24 +275,24 @@ src/dreamstack/raster/
 ## Development
 
 ```bash
-poetry install                 # add --extras all for the optional backends
+poetry install                 # dev group: ruff, pytest, pytest-cov, colour-science
 poetry run pytest              # tests in tst/, configured by pytest.ini
+python bin/run_tests.py        # same, from any directory, with src/ on sys.path
+bin/run_tests.sh               # same, using .venv if there is one
+bin/lint_code.sh               # ruff (or flake8) on src/dreamstack/raster
 ```
 
 `pytest.ini` runs with coverage (`--cov=dreamstack.raster`) and writes
-JUnit/coverage reports to `tst/reports/`, so `pytest-cov` must be installed;
-it also defines markers (`slow`, `ml`, `io_psd`, `io_exr`, `io_raw`,
+JUnit/coverage reports to `tst/reports/` (git-ignored); colour-science is the
+reference implementation for the colour-conversion golden tests. It also
+defines markers (`slow`, `ml`, `io_psd`, `io_exr`, `io_raw`,
 `io_heif`) for deselecting tests that need optional extras. The test suite
 currently covers colour conversion and the colour pipeline, channel
 operations, and float handling in adjustments and compositing.
 
 `tox.ini` defines `py312`, `py313`, `lint` (`ruff check src/`), `typecheck`
-(`mypy src/`) and `format` (`black` / `isort --check-only`) environments.
-`ruff` is the only package in the Poetry `dev` group. The `bin/run_tests.sh`
-and `bin/lint_code.sh` scripts are template leftovers that target a package
-named `swing_hello` and do not work for this repository; use `pytest`, `tox`
-instead. (`pyproject.toml` also declares `main` and `test` Poetry scripts, but
-`main` points at a non-existent `dreamstack_raster` module.)
+(`mypy src/`) and `format` (`black` / `isort --check-only`) environments. The
+docs build with `poetry install --with doc && poetry run mkdocs build`.
 
 ## License
 

@@ -147,7 +147,7 @@ from dreamstack.raster.transform import (
 
 __author__ = "Dreamstack Team"
 __email__ = "info@dreamstack.dev"
-__license__ = "MIT"
+__license__ = "Proprietary"
 
 __all__: list[str] = [
     # Version

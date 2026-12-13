@@ -3,7 +3,7 @@
 # =============================================================================
 # Script: lint_code.sh
 # =============================================================================
-# This script runs flake8 to check for coding standard violations in the codebase.
+# This script runs ruff (or flake8 if ruff is missing) on src/dreamstack/video.
 # =============================================================================
 
 # Function to display a message and exit on error
@@ -12,13 +12,14 @@ function exit_on_error {
     exit 1
 }
 
-# Check if flake8 is installed
-if ! command -v flake8 &> /dev/null; then
-    exit_on_error "flake8 is not installed. Please install it and try again."
+# Run ruff to lint the codebase (fallback to flake8)
+echo "Linting the codebase..."
+if command -v ruff &> /dev/null; then
+    ruff check src/dreamstack/raster/ || exit_on_error "Linting failed."
+elif command -v flake8 &> /dev/null; then
+    flake8 src/dreamstack/raster/ || exit_on_error "Linting failed."
+else
+    exit_on_error "No linter found. Install ruff or flake8."
 fi
-
-# Run flake8 to lint the codebase
-echo "Linting the codebase with flake8..."
-flake8 swing_hello/ || exit_on_error "Linting failed."
 
 echo "Codebase linted successfully."

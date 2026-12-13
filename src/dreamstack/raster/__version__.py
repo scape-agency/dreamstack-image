@@ -28,7 +28,7 @@ from __future__ import annotations
 # Variables
 # =============================================================================
 
-__version__: str = "0.0.1"
+__version__: str = "0.0.2"
 
 __version_info__: tuple[int, int, int] = tuple(
     int(part) for part in __version__.split(".")

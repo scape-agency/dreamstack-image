@@ -24,7 +24,7 @@ dev_addr: 127.0.0.1:8001
 
 nav:
   - Home: index.md
-  - Resources: resources.md
+  - Conventions: conventions.md
 #   - Getting Started:
 #       - Installation: getting-started/installation.md
 #       - Usage: getting-started/usage.md
@@ -38,17 +38,12 @@ nav:
 
 theme:
   name: material
-  custom_dir: doc/overrides
   locale: en
   language: en
-  palette:
-    scheme: scape
   font: false
   # font:
   #   text: "Roboto"
   #   code: "Roboto Mono"
-  logo: static/image/logo.png
-  favicon: static/favicon/favicon.png
   features:
     - navigation.footer
     - navigation.indexes
@@ -79,9 +74,6 @@ theme:
 # =============================================================================
 
 plugins:
-  - git-revision-date
-  - macros
-  - mermaid2
   - search:
       lang: en
       separator: '[\s\-,:!=\[\]()"/]+|(?!\b)(?=[A-Z][a-z])|\.(?!\d)|&[lg]t;'
@@ -145,10 +137,6 @@ extra:
   #     as to measure the effectiveness of our documentation and whether users
   #     find what they"re searching for. With your consent, you"re helping us to
   #     make our documentation better.
-extra_css:
-  - static/css/extra.css
-extra_javascript:
-  - static/js/extra.js
 # extra_templates:
 
 

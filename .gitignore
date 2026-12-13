@@ -336,3 +336,7 @@ exa/childhood-app/output/**/*.JPG
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Test reports written by pytest.ini (junit, coverage)
+tst/reports/*
+!tst/reports/.gitkeep
