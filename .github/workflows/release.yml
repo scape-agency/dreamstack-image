@@ -75,11 +75,12 @@ jobs:
           n=0
           until [ "$n" -ge 5 ]
           do
-            poetry install --no-root --vvv & break
+            poetry install --no-root -vvv && break
             n=$((n+1))
             echo "Retrying... ($n/5)"
             sleep 5
           done
+          [ "$n" -lt 5 ] || { echo "poetry install failed 5 times"; exit 1; }
 
 
       # Build the package using Poetry
